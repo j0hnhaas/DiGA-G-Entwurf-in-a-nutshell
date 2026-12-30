@@ -1,6 +1,5 @@
 /* Gemeinsame Hinweise in der Lesefassung und auf den drei Unterseiten. */
-.ki-hinweis{color:var(--muted);font-size:.96rem;line-height:1.55;text-wrap:pretty;margin:0 0 18px}
-.intro h1:has(+.ki-hinweis){margin-bottom:10px}
+.legal-byline{color:var(--muted);font-size:.96rem;line-height:1.55;text-wrap:balance;margin:0 0 18px}
 .support-links{display:grid;gap:10px;margin-top:6px;padding:17px 0 5px;border-top:1px solid var(--rule);width:100%;font-size:.91rem}
 .end nav,.legal-nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .end a,.return-home{text-underline-offset:.23em}
@@ -40,7 +39,7 @@
  .legal-heading:target{background:#edf4f9}
 }
 @media screen and (max-width:830px){
- .ki-hinweis{font-size:.905rem;line-height:1.48;margin-bottom:15px}
+ .legal-byline{font-size:.905rem;line-height:1.48;margin-bottom:15px}
  .mobile-nav .support-links{gap:0;padding:10px 0 0}
  .legal-nav{column-gap:21px;font-size:.98rem}
  .legal-nav a{padding:11px 0 9px}
@@ -57,7 +56,6 @@
  .end a{padding:.35rem 0}
 }
 @media screen and (max-width:460px){
- .mast:has(.return-home) .nameplate span{display:none}
  .legal-nav{column-gap:18px}
  .legal-brand em{display:block}
 }
@@ -65,10 +63,8 @@
  .legal-nav{font-size:.93rem;column-gap:12px}
 }
 @media print{
- .ki-hinweis{font-size:9pt;line-height:1.3;margin:0 0 2.5mm}
- .intro h1:has(+.ki-hinweis){margin-bottom:2mm}
- .intro{padding-top:4mm}
- .metadata{margin-top:3mm}
+ .legal-byline{font-size:9pt;line-height:1.3;margin:0 0 2.5mm}
+ .intro{padding-top:0}
  .tocprint{margin-top:4mm;padding-top:2mm}
  .tocprint a{font-size:10.4pt;line-height:1.25;padding:1.14mm 0}
  .tocprint p{margin-top:2.5mm}

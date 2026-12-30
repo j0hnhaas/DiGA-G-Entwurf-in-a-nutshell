@@ -13,7 +13,7 @@
  --sans:Arial,"Liberation Sans",Helvetica,sans-serif;
  --ink:#191e23;--body:#282e33;--muted:#58616b;--blue:#174e77;
  --rule:#c9cfd3;--faint:#e1e4e6;--gutter:clamp(24px,6.7vw,114px);
- --space:clamp(30px,3.8vw,52px);--head:75px;
+ --space:clamp(30px,3.8vw,52px);--head:60px;
  font-family:var(--sans);color:var(--ink);background:#fff;font-size:100%;
  scroll-padding-top:calc(var(--head) + 32px)
 }
@@ -29,29 +29,33 @@ a:hover,button:hover,summary:hover{color:var(--blue);text-decoration:underline;t
 .skip{position:fixed;left:1rem;top:-150px;background:white;padding:.65rem 1rem;z-index:20}
 .skip:focus-visible{top:12px}
 header{background:#fff;position:sticky;top:0;z-index:5}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:var(--head);border-bottom:2px solid var(--ink)}
-.nameplate{display:flex;align-items:baseline;gap:16px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.nameplate:hover{text-decoration:none}
-.nameplate b{font:700 1.96rem/1.1 var(--serif);letter-spacing:-.043em}
-.nameplate span{color:var(--muted);font-size:.955rem}
+.mast{display:flex;align-items:center;justify-content:flex-end;min-height:var(--head);border-bottom:2px solid var(--ink)}
 .tools{display:flex;align-items:center;gap:clamp(22px,2.4vw,36px);font-size:.96rem}
 .tools a,.tools button,.menubtn{color:var(--body);text-decoration:none;padding:10px 0}
 .tools a:hover,.tools button:hover,.menubtn:hover{text-decoration:underline;color:var(--blue)}
-.tools button:last-child{padding:0 0 0 clamp(22px,2.4vw,36px);border-left:1px solid var(--rule)}
 .menubtn,.mobile-nav{display:none}
 .intro{padding:clamp(32px,3.12vw,48px) 0 0}
-.category{font-weight:bold;font-size:.81rem;letter-spacing:.105em;text-transform:uppercase;display:flex;align-items:center;color:var(--blue);gap:14px}
-.category span{border-left:1px solid #aeb8bf;padding-left:14px;line-height:1}
 h1,h2,h3{font-family:var(--serif);text-wrap:balance}
-h1{font-weight:400;font-size:clamp(2.75rem,4.92vw,4.32rem);line-height:1.09;letter-spacing:-.038em;margin:15px 0 17px}
+h1{font-weight:400;font-size:clamp(2.75rem,4.92vw,4.32rem);line-height:1.09;letter-spacing:-.038em;margin:0 0 17px}
 h1 strong{font-weight:700}
 h1 em{white-space:nowrap;font-weight:400;letter-spacing:-.042em}
-.standfirst{font:400 clamp(1.24rem,1.66vw,1.51rem)/1.44 var(--sans);color:#353b41;max-width:69ch;letter-spacing:-.008em;text-wrap:pretty}
-.metadata{margin-top:27px;display:flex;gap:8px 0;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.93rem;padding:16px 0;color:var(--muted)}
-.metadata span{display:inline-flex;align-items:baseline;gap:.45em;line-height:1.25}
-.metadata span+span{margin-left:clamp(15px,2.2vw,34px);padding-left:clamp(15px,2.2vw,34px);border-left:1px solid var(--rule)}
+.standfirst{font:400 clamp(1.24rem,1.66vw,1.51rem)/1.44 var(--sans);color:#353b41;max-width:74ch;letter-spacing:-.008em;text-wrap:balance}
+.byline span{white-space:nowrap}
+.metadata{margin-top:27px;display:flex;align-items:center;gap:12px clamp(15px,1.8vw,27px);flex-wrap:wrap;border-block:1px solid var(--rule);font-size:.93rem;padding:16px 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.metadata>span{display:flex;align-items:baseline;gap:.45em;line-height:1.36}
+.metadata>span+span{padding-left:clamp(15px,1.8vw,27px);border-left:1px solid var(--rule)}
+.metadata time,.metadata>span>span{white-space:nowrap}
 .metadata b{font-weight:600;color:var(--body)}
 .metadata a{margin-left:auto}
+@media screen and (max-width:1090px){
+ .metadata>span{flex-direction:column;gap:3px}
+}
+@media screen and (max-width:770px){
+ .metadata{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:9px 12px}
+ .metadata>span{display:contents}
+ .metadata b{text-wrap:balance}
+ .metadata a{grid-column:1/-1;margin:4px 0 0;justify-self:start}
+}
 .layout{display:grid;grid-template-columns:24% minmax(0,1fr);column-gap:7.3%;align-items:start;padding:var(--space) 0 0}
 aside{position:sticky;top:calc(var(--head) + 28px);max-height:calc(100vh - var(--head) - 48px);overflow:auto;padding-right:2px}
 aside h2{font-size:1.6rem;letter-spacing:-.026em;line-height:1.15;padding:6px 0 18px;border-bottom:1.5px solid var(--ink)}
@@ -111,33 +115,26 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
 #panel .note{font-size:.94rem;color:var(--muted);margin:16px 0 0}
 @media(min-width:1000px) and (max-width:1190px){:root{--gutter:5vw}.layout{grid-template-columns:25% minmax(0,1fr);column-gap:6%}}
 @media(max-width:999px){
- :root{--gutter:4.7vw;--head:66px}
- .nameplate{gap:12px}.nameplate b{font-size:1.77rem}.tools{gap:20px}.tools button:last-child{padding-left:20px}
+ :root{--gutter:4.7vw}
+ .tools{gap:20px}
  .layout{grid-template-columns:27.5% minmax(0,1fr);column-gap:5%}
  .contents a{font-size:.96rem;gap:9px}
  .metadata{font-size:.885rem}
- .metadata span+span{margin-left:15px;padding-left:15px}
  .heading small{font-size:.87rem}
  .chapter p{font-size:1.1rem}
  h1{font-size:5.35vw}
 }
 @media(max-width:830px){
- :root{--gutter:max(21px,5.2vw);--head:61px}
- .nameplate b{font-size:1.64rem}
+ :root{--gutter:max(21px,5.2vw);--head:50px}
  .tools{display:none}.menubtn{display:block;font-size:1rem;color:var(--blue)}
  .mobile-nav:not([hidden]){display:block;position:absolute;top:100%;right:0;left:0;background:white;max-height:calc(100dvh - var(--head));overflow:auto;padding:12px var(--gutter) 18px;border-bottom:1px solid var(--ink)}
  .mobile-nav button{color:var(--blue);padding:11px 0;display:block}
  aside{display:none}
  .layout{display:block}
- .metadata{display:grid;grid-template-columns:1fr 1.24fr;gap:10px 22px}
- .metadata span{display:flex;flex-direction:column;gap:3px}
- .metadata span+span{margin:0;padding:0;border-left:0}
- .metadata a{margin:0;align-self:center}
  .intro{padding-top:28px}
- h1{font-size:clamp(2.2rem,7.8vw,3.48rem);letter-spacing:-.04em;margin:15px 0}
+ h1{font-size:clamp(2.2rem,7.8vw,3.48rem);letter-spacing:-.04em;margin:0 0 15px}
  h1 em{display:block;line-height:1.085}
  .standfirst{font-size:1.22rem}
- .category{font-size:.76rem;letter-spacing:.08em;gap:10px}.category span{padding-left:10px}
  .heading{gap:12px;flex-wrap:wrap;margin-bottom:16px}
  .chapter{padding-bottom:30px}.chapter+.chapter{padding-top:27px}
  .chapter h2{font-size:2.08rem}
@@ -148,27 +145,24 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
  dialog{padding:23px}
 }
 @media(max-width:540px){
- .nameplate{gap:10px}.nameplate span{font-size:.855rem}
  h1{font-size:8.25vw;line-height:1.09;letter-spacing:-.041em}
  h1 em{margin-top:3px}
  .standfirst{font-size:1.165rem;line-height:1.45}
- .metadata{gap:14px 13px;font-size:.9rem;grid-template-columns:1fr 1.13fr}
- .category{font-size:.73rem}
+ .metadata{font-size:.9rem}
  .heading{display:block}.heading small{display:block;margin-top:6px}
  .chapter h2{font-size:1.93rem}.chapter p{font-size:1.08rem}
  table{font-size:.92rem}th{font-size:.875rem}th,td{padding:10px 10px 10px 0;overflow-wrap:anywhere;hyphens:auto}
 }
-@media(max-width:365px){.nameplate span{display:none}.category{font-size:.68rem}.metadata{font-size:.845rem}}
+@media screen and (max-width:365px){.metadata{font-size:.845rem;column-gap:8px}}
 @media print{
  :root{--gutter:0px;--head:0px}
- header{position:static}.frame{width:100%}.mast{padding-bottom:16px}
+ header{display:none}.frame{width:100%}
  .layout{display:block}.tools,aside,.menubtn,.mobile-nav,dialog,.end>a{display:none!important}
  .chapter p{font-size:11pt}.chapter h2{font-size:22pt}.heading,h3,summary{break-after:avoid}
  details,table,.notes{break-inside:avoid}
 }
 /* Gemeinsame Hinweise in der Lesefassung und auf den drei Unterseiten. */
-.ki-hinweis{color:var(--muted);font-size:.96rem;line-height:1.55;text-wrap:pretty;margin:0 0 18px}
-.intro h1:has(+.ki-hinweis){margin-bottom:10px}
+.legal-byline{color:var(--muted);font-size:.96rem;line-height:1.55;text-wrap:balance;margin:0 0 18px}
 .support-links{display:grid;gap:10px;margin-top:6px;padding:17px 0 5px;border-top:1px solid var(--rule);width:100%;font-size:.91rem}
 .end nav,.legal-nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .end a,.return-home{text-underline-offset:.23em}
@@ -208,7 +202,7 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
  .legal-heading:target{background:#edf4f9}
 }
 @media screen and (max-width:830px){
- .ki-hinweis{font-size:.905rem;line-height:1.48;margin-bottom:15px}
+ .legal-byline{font-size:.905rem;line-height:1.48;margin-bottom:15px}
  .mobile-nav .support-links{gap:0;padding:10px 0 0}
  .legal-nav{column-gap:21px;font-size:.98rem}
  .legal-nav a{padding:11px 0 9px}
@@ -225,7 +219,6 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
  .end a{padding:.35rem 0}
 }
 @media screen and (max-width:460px){
- .mast:has(.return-home) .nameplate span{display:none}
  .legal-nav{column-gap:18px}
  .legal-brand em{display:block}
 }
@@ -233,10 +226,8 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
  .legal-nav{font-size:.93rem;column-gap:12px}
 }
 @media print{
- .ki-hinweis{font-size:9pt;line-height:1.3;margin:0 0 2.5mm}
- .intro h1:has(+.ki-hinweis){margin-bottom:2mm}
- .intro{padding-top:4mm}
- .metadata{margin-top:3mm}
+ .legal-byline{font-size:9pt;line-height:1.3;margin:0 0 2.5mm}
+ .intro{padding-top:0}
  .tocprint{margin-top:4mm;padding-top:2mm}
  .tocprint a{font-size:10.4pt;line-height:1.25;padding:1.14mm 0}
  .tocprint p{margin-top:2.5mm}
@@ -257,13 +248,12 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
 </head><body id="oben">
 <a class="skip" href="#datenschutz">Zum Inhalt</a>
 <header><div class="frame mast">
- <a class="nameplate" href="./"><b>John Haas</b><span>Diplompsychologe</span></a>
  <a class="return-home" href="./">Zur Lesefassung</a>
 </div></header>
 <main class="frame">
  <div class="intro">
   <p class="legal-brand"><a href="./">Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></a></p>
-  <p class="ki-hinweis">Teile der Texte wurden mit ChatGPT erstellt und bearbeitet. John G. Haas trägt die redaktionelle Verantwortung.</p>
+  <p class="legal-byline byline">Ein quellenbasierter Überblick samt einer strukturierten Analyse <span>von Mag. John Haas,</span> Diplompsychologe <span>- unterstützt</span> von <span>ChatGPT Astra 6.3 Max</span></p>
   <nav class="legal-nav" aria-label="Rechtliche Hinweise"><a href="impressum.html">Impressum &amp; Offenlegung</a>
 <a href="datenschutz.html" aria-current="page">Datenschutz</a>
 <a href="haftungsausschluss.html">Haftungsausschluss</a></nav>

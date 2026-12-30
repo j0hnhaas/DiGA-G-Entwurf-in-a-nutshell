@@ -127,10 +127,16 @@ TOC = [('entwurf','01  Der Gesetzesentwurf'),('verfahren','02  Das Verfahren'),
        ('quellen','Quellen & Methodik'),('glossar','Glossar'),
        *LEGAL.items(),('fussnoten','Fußnoten')]
 TITLE = 'Der DiGA-Gesetzentwurf in a nutshell'
-AI = 'Teile der Texte wurden mit ChatGPT erstellt und bearbeitet. John G. Haas trägt die redaktionelle Verantwortung.'
+BYLINE = 'Ein quellenbasierter Überblick samt einer strukturierten Analyse von Mag. John Haas, Diplompsychologe - unterstützt von ChatGPT Astra 6.3 Max'
 CREDIT = '(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT 6.3. Astra Max.'
 TRACKING = '''<script>window.goatcounter={path:location.pathname,title:document.title,referrer:"",no_events:true};</script>
 <script data-goatcounter="https://j0hnhaas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'''
+
+def byline():
+    line=h(BYLINE)
+    for phrase in ('von Mag. John Haas,', '- unterstützt', 'ChatGPT Astra 6.3 Max'):
+        line=line.replace(phrase, f'<span>{phrase}</span>')
+    return line
 
 def legal_links(current=None):
     links=[]
@@ -188,13 +194,12 @@ def legal_page(slug):
     desc=re.search(r'<p class="lead">(.*?)</p>',content).group(1)
     body=f'''<a class="skip" href="#{slug}">Zum Inhalt</a>
 <header><div class="frame mast">
- <a class="nameplate" href="./"><b>John Haas</b><span>Diplompsychologe</span></a>
  <a class="return-home" href="./">Zur Lesefassung</a>
 </div></header>
 <main class="frame">
  <div class="intro">
   <p class="legal-brand"><a href="./">Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></a></p>
-  <p class="ki-hinweis">{AI}</p>
+  <p class="legal-byline byline">{byline()}</p>
   <nav class="legal-nav" aria-label="Rechtliche Hinweise">{legal_links(slug)}</nav>
  </div>
  <div class="layout legal-layout">
@@ -217,7 +222,7 @@ def build():
         legal_page(slug)
         article+=f'<section class="only-print legal" id="{slug}" data-page="{slug}.html">\n{legal_content(slug,True)}\n</section>\n'
     article+=notes()
-    start=read('start.html').replace('@KI',AI).replace('@RECHT',legal_links())
+    start=read('start.html').replace('@BYLINE',byline()).replace('@RECHT',legal_links())
     body=f'''{start}
 <article aria-label="Lesefassung">{article}</article></div></main>
 {footer()}

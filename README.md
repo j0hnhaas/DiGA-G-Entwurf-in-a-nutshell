@@ -11,7 +11,7 @@ Unabhängige redaktionelle Darstellung des österreichischen Begutachtungsentwur
 - [30 Fragen und Antworten](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#fragen) in sechs Themenbereichen
 - [33 Rechtsbezüge](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#rechtsrahmen) mit Filter nach der Art des Bezugs
 
-Alle redaktionellen Inhalte dieser Fassung sind öffentlich. Der Menüpunkt „Arbeitsbereich“ ist ein Platzhalter. Im Repository liegen keine vertraulichen Inhalte oder Zugangsdaten.
+Alle redaktionellen Inhalte dieser Fassung sind öffentlich. Im Repository liegen keine vertraulichen Inhalte oder Zugangsdaten.
 
 ## Quellen
 

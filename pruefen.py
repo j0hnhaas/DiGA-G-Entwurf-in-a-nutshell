@@ -3,7 +3,7 @@ from pathlib import Path
 import os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 import fitz
-from bauen import ROOT, PAGE, DOCS, rows, TOC, LEGAL, AI, CREDIT
+from bauen import ROOT, PAGE, DOCS, rows, TOC, LEGAL, BYLINE, CREDIT
 from drucken import PDF, destinations, local_page
 
 def norm(s):
@@ -28,6 +28,14 @@ def originalstellen(schreiben):
     print(count,'Auszüge mit den Originalseiten verglichen')
 
 def audit(page):
+    labels=['Begutachtungsentwurf:', 'Ende der Begutachtungsfrist:', 'Analysestand:']
+    dates=['23.12.2026', '18.01.2027', '30.12.2026 (V1)']
+    assert page.locator('.metadata b').all_text_contents()==labels
+    assert page.locator('.metadata > span').all_text_contents()==[k+' '+v for k,v in zip(labels,dates)]
+    assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen & Methodik']
+    assert page.locator('header .nameplate,.intro .category,.intro .ki-hinweis').count()==0
+    assert page.locator('.intro .standfirst').text_content()==BYLINE
+    assert page.locator('.metadata a').text_content()=='Original im RIS'
     problems=page.evaluate("""() => {
       const ids=Array.from(document.querySelectorAll('[id]'), n => n.id);
       if (new Set(ids).size!==ids.length) return 'Doppelte ID';
@@ -53,7 +61,8 @@ def audit(page):
         assert len(pages)==len(TOC)
         chapters={title:page for level,title,page in doc.get_toc() if level==2}
         assert all(chapters.get(title)==num for (key,title),num in zip(TOC,pages) if key in LEGAL)
-        assert AI in norm(doc[0].get_text())
+        first=norm(doc[0].get_text())
+        assert BYLINE in first and all(k in first for k in labels+dates)
         assert '365 Tagen' in ' '.join(norm(p.get_text()) for p in doc)
         assert not any('file:' in u or 'localhost' in u for u in uri)
         print(len(html_sources),'gemeinsame Fundstellen-URLs in HTML und PDF')
@@ -89,8 +98,9 @@ def interaction(page):
     page.locator('#frage-psychologie[open]').wait_for()
     page.set_viewport_size({'width':375,'height':750})
     page.locator('.menubtn').click()
-    page.locator('#mobile [data-dialog=Arbeitsbereich]').click()
-    assert 'freigeschaltet' in page.locator('dialog').inner_text()
+    assert page.locator('#mobile [data-dialog]').all_text_contents()==['Suche','Glossar','Quellen & Methodik']
+    page.locator('#mobile [data-dialog=Glossar]').click()
+    assert page.locator('dialog dt').count()>=24
     page.locator('dialog button').click()
     page.locator('.menubtn').click()
     page.locator('#mobile [href="#verfahren"]').click()
@@ -113,7 +123,7 @@ def layout(page):
 def rechtstexte(page):
     page.goto(PAGE)
     original={slug:norm(page.locator('#'+slug).text_content()) for slug in LEGAL}
-    assert AI == page.locator('.ki-hinweis').text_content()
+    assert BYLINE == page.locator('.byline').text_content()
     page.goto(PAGE+'#impressum')
     page.locator('#impressum address').wait_for(state='visible')
     for slug,title in LEGAL.items():
@@ -122,7 +132,7 @@ def rechtstexte(page):
         assert page.locator('h1').all_text_contents()==[title]
         assert norm(page.locator('.legal').evaluate("""node=>Array.from(node.children)
           .filter(n=>!n.classList.contains('legal-stand')).map(n=>n.textContent).join(' ')"""))==original[slug]
-        assert page.locator('.ki-hinweis').text_content()==AI
+        assert page.locator('.byline').text_content()==BYLINE
         assert page.locator('footer .end > span').text_content()==CREDIT
         assert page.locator('script[data-goatcounter="https://j0hnhaas.goatcounter.com/count"]').count()==1
         assert page.locator('footer nav a[href$=".html"]').count()==len(LEGAL)

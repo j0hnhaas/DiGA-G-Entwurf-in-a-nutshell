@@ -115,7 +115,6 @@
       info.append(makeLink(source.id,'Zur Fußnote im Verzeichnis'));
       panel.append(info);
     } else if (title === 'Suche') search();
-    else if (title === 'Arbeitsbereich') panel.append(make('p','Der Arbeitsbereich ist noch nicht freigeschaltet.'));
     else panel.append(one(title === 'Glossar' ? '#glossar > div' : '#quellen > div').cloneNode(true));
     dialog.showModal();
     dialog.scrollTop = 0;
