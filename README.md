@@ -1,0 +1,1 @@
+# DiGA-G-Entwurf-in-a-nutshell
