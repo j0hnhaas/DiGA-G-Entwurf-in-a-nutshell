@@ -1,0 +1,24 @@
+AGES|Österreichische Agentur für Gesundheit und Ernährungssicherheit GmbH. Ihre Fachstellungnahme betrifft die Kriterien in § 5 Z 1 bis 5.
+ASVG|Allgemeines Sozialversicherungsgesetz. Es regelt unter anderem die Krankenversicherung vieler unselbstständig Beschäftigter.
+BASG|Bundesamt für Sicherheit im Gesundheitswesen. Es soll über die Erfüllung der Bewertungskriterien entscheiden.
+Begutachtung|Phase vor einer möglichen Beschlussfassung, in der zum vorgeschlagenen Text Stellung genommen werden kann.
+Bescheid|Förmliche Entscheidung einer Verwaltungsbehörde über einen konkreten Fall.
+B-KUVG|Beamten-Kranken- und Unfallversicherungsgesetz.
+BSVG|Bauern-Sozialversicherungsgesetz.
+CE-Kennzeichnung|Zeigt die erklärte Konformität mit den einschlägigen EU-Vorgaben an. Die DiGA-Bewertung baut darauf auf.
+Dachverband|Dachverband der Sozialversicherungsträger. Im Verfahren befasst er sich mit den Unterlagen zum therapeutischen und ökonomischen Mehrwert.
+DiGA|Digitale Gesundheitsanwendung im Sinne des geplanten § 2 DiGA-G.
+DiGA-G|Digitale Gesundheitsanwendungen-Gesetz. Artikel 1 des gesamten Gesetzespakets.
+DSGVO|Datenschutz-Grundverordnung der Europäischen Union.
+Erläuterungen|Begleittext, der Ziele und Auslegung des Vorschlags beschreibt. Rechtlich maßgeblich wäre der beschlossene und kundgemachte Normtext.
+GSVG|Gewerbliches Sozialversicherungsgesetz.
+Heilbehelf|Mittel, das im Rahmen der Krankenbehandlung gewährt werden kann. Dazu sollen ausdrücklich auch bestimmte digitale Gesundheitsanwendungen gehören.
+Interoperabilität|Fähigkeit verschiedener Systeme, Daten auszutauschen und weiterzuverwenden.
+Kundmachung|Amtliche Veröffentlichung eines Gesetzes im Bundesgesetzblatt.
+MDR|Medical Device Regulation. EU-Verordnung 2017/745 über Medizinprodukte.
+Rechtskraft|Hier die Verbindlichkeit eines Bescheids nach Abschluss oder ungenutztem Ablauf des ordentlichen Rechtsmittelwegs.
+RIS|Rechtsinformationssystem des Bundes. Dort sind das Begutachtungsdossier und die österreichischen Rechtsvorschriften abrufbar.
+Satzung|Regelwerk eines Versicherungsträgers, das Leistungen innerhalb der gesetzlichen Vorgaben näher ausgestaltet.
+Verordnung|Allgemeine Rechtsvorschrift einer Verwaltungsbehörde auf gesetzlicher Grundlage.
+WFA|Wirkungsorientierte Folgenabschätzung. Sie beschreibt geplante Maßnahmen, Zielwerte und erwartete Kosten.
+Z, Abs. und Art.|Ziffer, Absatz und Artikel. Sie bezeichnen Gliederungsebenen in Rechtsvorschriften.

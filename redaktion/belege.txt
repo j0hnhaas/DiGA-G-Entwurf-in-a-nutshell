@@ -1,0 +1,85 @@
+# Schlüssel | Dokument + PDF-Seite | Fundstelle | kurzer Originalauszug
+inhalt|G1|Art. 1 bis 6, Inhaltsverzeichnis|Bundesgesetz über die Bewertung Digitaler Gesundheitsanwendungen
+ziel|G1|§ 1 Abs. 1 DiGA-G|Barrierefreiheit, Interoperabilität und ausreichende Belege über den therapeutischen Mehrwert
+ce|G1|§ 1 Abs. 2 DiGA-G|bauen auf der medizinproduktrechtlichen CE-Kennzeichnung auf
+def|G2|§ 2 Abs. 1 Z 1–4 DiGA-G|deren Hauptfunktion, nämlich die Herstellung des medizinischen Nutzens, durch die Software selbst erbracht wird
+formen|G2|§ 2 Abs. 1 Z 2 DiGA-G|in Form einer mobilen App, einer Desktop-Software oder einer Web-Anwendung
+nutzer|G2|§ 2 Abs. 1 Z 3 DiGA-G|von Patienten und Patientinnen alleine oder von Patienten und Patientinnen sowie Leistungserbringern und Leistungserbringerinnen gemeinsam genutzt werden
+aus|G2|§ 2 Abs. 2 DiGA-G|rein der Telekonsultation, dem Telemonitoring oder anderen reinen Kommunikationszwecken
+geraet|G2|§ 2 Abs. 2 DiGA-G|lediglich dem Auslesen oder Steuern eines Geräts
+beratung|G2|§ 3 Abs. 1–3 DiGA-G|unverbindlich und entfalten keine rechtliche Bindungswirkung
+wer|G2|§ 4 Abs. 1 DiGA-G|Hersteller und Herstellerinnen gemäß Art. 2 Z 30 der Verordnung (EU) Nr. 745/2017 oder deren bevollmächtigte Vertreter und Vertreterinnen
+sicher|G2|§ 4 Abs. 2 DiGA-G|Der Nachweis der ausreichenden Produktsicherheit gemäß § 5 Abs. 1 Z 1 gilt durch die CE-Kennzeichnung des Medizinproduktes grundsätzlich als erbracht.
+einreichung|G2|§ 4 Abs. 3 DiGA-G|beim BASG in elektronischer Form einzubringen
+pruef|G2–3|§ 5 Z 1–6 DiGA-G|eine ausreichende Benutzerfreundlichkeit und Barrierefreiheit
+ki|G2|§ 5 Z 2 DiGA-G|soweit diese Verordnung anwendbar ist
+daten|G2|§ 5 Z 4 DiGA-G|die Anforderungen an den Datenschutz gemäß der Verordnung (EU) Nr. 2016/679
+schutz|G3|§ 5 Z 5 DiGA-G|eine dem Stand der Technik entsprechende Datensicherheit
+mehr|G3|§ 5 Z 6 DiGA-G|dem Stand der Wissenschaft entsprechende Unterlagen zum therapeutischen und ökonomischen Mehrwert
+ages|G3|§ 6 Abs. 1 Z 1 DiGA-G|bei der AGES Stellungnahmen darüber einzuholen, ob das antragsgegenständliche Produkt die Anforderungen gemäß § 5 Z 1 bis 5 erfüllt
+dach|G3|§ 6 Abs. 1 Z 2 DiGA-G|beim Dachverband eine Stellungnahme darüber einzuholen, ob im Hinblick auf das antragsgegenständliche Produkt die Anforderung gemäß § 5 Z 6 erfüllt werden
+frist|G3|§ 6 Abs. 2 DiGA-G|binnen drei Monaten ab Aufforderung
+akten|G3|§ 6 Abs. 2 Satz 2 DiGA-G|hat das BASG nach der Aktenlage zu entscheiden
+bescheid|G3|§ 6 Abs. 3 DiGA-G|Über Anträge gemäß § 4 hat das BASG mittels Bescheid zu entscheiden.
+reg|G3|§ 7 Abs. 1 DiGA-G|die Erfüllung der Bewertungskriterien des § 5 rechtskräftig festgestellt wurde
+felder|G3|§ 7 Abs. 2 und 3 DiGA-G|medizinische Zweckbestimmung
+loesch|G3|§ 7 Abs. 4 DiGA-G|nicht mehr alle Bewertungskriterien gemäß § 5 erfüllt sind
+public|G3|§ 7 Abs. 5 DiGA-G|in geeigneter Weise eine Übersicht über die im DiGA-Register eingetragenen Digitalen Gesundheitsanwendungen zu veröffentlichen
+monat|G3|§ 8 Abs. 1 Z 1 DiGA-G|innerhalb eines Monats ab Kenntnisnahme schriftlich anzuzeigen
+jahr|G3–4|§ 8 Abs. 1 Z 2 DiGA-G|einmal jährlich bis spätestens 15. Juni für das vorangegangene Kalenderjahr in Form eines Berichts
+nach|G4|§ 8 Abs. 1 letzter Teil DiGA-G|eine angemessene Nachfrist zur Erfüllung der Meldepflicht zu setzen
+erneut|G4|§ 8 Abs. 2 DiGA-G|aufgrund anderer Hinweise Grund zur Annahme, dass eines oder mehrere der Bewertungskriterien gemäß § 5 nicht mehr erfüllt sind
+vo|G4|§ 9 Z 1–5 DiGA-G|unter Bedachtnahme auf den Stand der Wissenschaft und den Stand der Technik
+geld|G4|§ 10 Abs. 1 DiGA-G|Für Bewertungsverfahren und Meldungen
+tarif|G4|§ 10 Abs. 2–4 DiGA-G|Die Gebühren sind durch Verordnung des BASG in einem Tarif
+start|G4|§ 11 DiGA-G|Dieses Bundesgesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.
+erlass|G4|§ 12 DiGA-G|nicht vor den durchzuführenden Gesetzesbestimmungen in Kraft treten
+verweis|G4|§ 13 DiGA-G|in ihrer jeweils geltenden Fassung
+voll|G5|§ 14 DiGA-G|der für das Gesundheitswesen zuständige Bundesminister oder die zuständige Bundesministerin
+gesg|G5|Art. 2 Z 1 und 2, § 6a Abs. 1 Z 12 und § 21 Abs. 16 GESG|soweit nach diesem Gesetz die Vollziehung dem Bundesamt für Sicherheit im Gesundheitswesen zukommt
+asvg|G5|Art. 3 Z 2, § 137a Abs. 1 und 2 ASVG|wenn sie im DiGA-Register nach § 7 DiGA-G angeführt sind
+kosten|G5|Art. 3 Z 2, § 137a Abs. 2 ASVG|weitere Voraussetzungen für die Übernahme der Kosten
+dauer|G5|Art. 3 Z 2, § 137a Abs. 2 ASVG|entweder einmalig oder für bestimmte Verwendungszeiträume
+nutzung|G5|Art. 3 Z 2, § 137a Abs. 2 ASVG|Zurverfügungstellen der Nutzungsdaten
+gsvg|G6|Art. 4 Z 2, § 93a Abs. 1 und 2 GSVG|als Heilbehelfe nach Maßgabe des § 93
+bsvg|G6–7|Art. 5 Z 2, § 87a Abs. 1 und 2 BSVG|als Heilbehelfe nach Maßgabe des § 87
+bkuvg|G7|Art. 6 Z 2, § 65c Abs. 1 und 2 B-KUVG|als Heilbehelfe nach Maßgabe des § 65
+parallel|G5–7|Art. 3–6 jeweils Z 2, Abs. 1 und 2|durch die Satzung die Höhe des Kostenanteils festsetzen
+uebergang|G5–7|Art. 3, 4 und 6 jeweils Z 4 sowie Art. 5 Z 3, jeweils Abs. 2|solange es sich um ein und denselben Versicherungsfall handelt
+frei|E1|Allgemeiner Teil, Ziel und Markteintritt|weder Voraussetzung noch Barriere für den Markteintritt
+pilot|E1|Allgemeiner Teil, Pilotprozess|Im Jahr 2024/2025 fand ein Pilotprozess statt
+kompetenz|E1|Allgemeiner Teil, Kompetenzgrundlage|Art. 10 Abs. 1 Z 11 B-VG
+rolle|E2|Zu § 2 Abs. 1 Z 3|sämtliche Angehörige von Gesundheitsberufen in Betracht, die eine Digitale Gesundheitsanwendung verordnen oder im Rahmen der Behandlung gemeinsam mit den Patientinnen und Patienten einsetzen können
+beispiel|E2–3|Zu § 2 Abs. 1 Z 4 und Abs. 2|Befundbetrachtung, Dokumentation, Praxisorganisation oder Entscheidungsunterstützung
+nachweise|E4|Zu § 5 Z 3|insbesondere durch ein WCAG-Zertifikat sowie die Einhaltung von Plattform-Guidelines
+it|E4|Zu § 5 Z 5|BSI TR-03161
+nutzen|E5|Zu § 5 Z 6|Eine Beurteilung der Erstattungsfähigkeit oder des therapeutischen und ökonomischen Mehrwerts selbst erfolgt im Rahmen des Bewertungsverfahrens nicht.
+aufgabe|E5|Zu § 6 Abs. 1|ob dem Stand der Wissenschaft entsprechende Unterlagen zum therapeutischen und ökonomischen Mehrwert (§ 5 Z 6) vorliegen
+fehlt|E5|Zu § 6 Abs. 3|ob für eine nicht im DiGA-Register enthaltene DiGA überhaupt ein Bewertungsverfahren durchgeführt oder dieses gegebenenfalls negativ abgeschlossen wurde
+nichtoffen|E5|Zu § 6 Abs. 3|eine Veröffentlichung dieser Bescheide nicht vorgesehen ist
+portal|E5|Zu § 7 Abs. 5|Die Veröffentlichung soll auf gesundheit.gv.at erfolgen.
+kontrolle|E6|Zu § 8 Abs. 2|Die Löschung der Digitalen Gesundheitsanwendung aus dem DiGA-Register erfolgt erst nach Rechtskraft des Bescheids
+details|E7–8|Zu § 9 Z 2–4|nähere Bestimmungen über den Ablauf des Bewertungsverfahrens festzulegen
+umfeld|E9|Zu Art. 3–6, Verweisberichtigungen|als medizinische Maßnahme der Rehabilitation oder im Fall der Mutterschaft
+zuschuss|E9|Zu Art. 3–6 jeweils Z 2, Leistungsform|Gewährung als Sachleistung oder die Leistung eines (teilweisen oder gänzlichen) Kostenzuschusses
+arzt|E9|Zu Art. 3–6 jeweils Z 2, Satzungsbeispiel (Wortlaut der Vorlage)|Festgelegt werden kann weiters, dass die Übernahme der Kosten nur dann erfolgt, wenn die Digitale Gesundheitsanwendung von einer Fachärztin oder einem Fachärztin des jeweiligen Fachgebietes verschrieben wurde.
+vorher|E9|Zu den Schlussbestimmungen in Art. 3–6|bereits nach der geltenden Rechtslage vereinzelt als Heilbehelf
+vergleich|T1–9|Art. 2–6, Spaltenvergleich|Vorgeschlagene Fassung
+tas|T3|Art. 3, vorgeschlagener § 137a ASVG|Digitale Gesundheitsanwendungen
+tgs|T6|Art. 4, vorgeschlagener § 93a GSVG|Digitale Gesundheitsanwendungen
+tbs|T8|Art. 5, vorgeschlagener § 87a BSVG|Digitale Gesundheitsanwendungen
+tbk|T9|Art. 6, vorgeschlagener § 65c B-KUVG|Digitale Gesundheitsanwendungen
+ziele|W1|Vorblatt, Ziele 1–3 und Maßnahmen 1–8|Stärkung der Patient:innensicherheit
+plan|W2|Stammdaten, Inkrafttreten und Wirksamwerden|2027
+wfa|W4|Ziel 1, Beschreibung|Die Frage, ob das Produkt auch erstattet wird, erfolgt in einem separaten Prüfprozess durch die jeweiligen SV-Träger.
+eval|W4|Interne Evaluierung und Ziel 1, Indikator 1|Anzahl durchgeführter Bewertungsverfahren pro Jahr Ausgangszustand 2026: 0 Anzahl Zielzustand 2032: 24 Anzahl
+anzahl|W5|Ziel 2, Indikator 1|Anzahl veröffentlichter DiGA im DiGA-Register Ausgangszustand 2026: 0 Anzahl Zielzustand 2032: 50 Anzahl
+budget|W8|Ergebnishaushalt in Tsd. Euro, Summe und Jahreswerte 2026–2030|Aufwendungen 1.491 1.092 300 99 0 0
+drittel|W11–13|Bedeckung und Erläuterungen zur Finanzierung|durch die Systempartner für Gesundheit (Bund, Länder, Dachverband der Sozialversicherungsträger) drittelfinanziert werden
+brief|S1|GZ 2026-1.067.424, Stellungnahmefrist|18. Jänner 2027
+weg|S2|Übermittlung von Stellungnahmen|eine Ausfertigung der Stellungnahme dem Präsidium des Nationalrates
+pakt|S2|Konsultationsmechanismus|Art. 1 Abs. 1 und 4 der Vereinbarung
+gtel|E4|Zu § 5 Z 4|sonderdatenschutzrechtliche Bestimmungen für alle Formen der elektronischen Übermittlung von Gesundheitsdaten und genetischen Daten
+strategie|E1|Allgemeiner Teil, Maßnahme 1.7|Schaffung eines einheitlichen Prozesses für die Bewertung Digitaler Gesundheitsanwendungen
+avg|E5|Zu § 6|Für das Bewertungsverfahren gelten grundsätzlich die Bestimmungen des Allgemeinen Verwaltungsverfahrensgesetzes 1991 (AVG)
+fall|E9|Zu Art. 3–6 jeweils Z 2, Leistungsvoraussetzungen|die Voraussetzungen für eine Leistung aus dem jeweiligen Versicherungsfall grundsätzlich erfüllt sind

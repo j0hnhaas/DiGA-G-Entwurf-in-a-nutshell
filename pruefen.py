@@ -1,0 +1,124 @@
+"""Prüfung der Belege, Sprungmarken, mobilen Darstellung und PDF-Verweise."""
+from pathlib import Path
+import os, re, subprocess, sys
+from playwright.sync_api import sync_playwright
+import fitz
+from bauen import ROOT, PAGE, DOCS, rows
+from drucken import PDF, destinations, local_page
+
+def norm(s):
+    return re.sub(r'\s+',' ',re.sub(r'(\w)-\s*\n\s*(\w)',r'\1-\2',s)).strip()
+
+def originalstellen(schreiben):
+    count=0
+    for code,(titel,datei) in DOCS.items():
+        path=ROOT/'quellen'/(datei+'.pdf') if datei else schreiben
+        if not path:
+            print(titel,'– für den Abgleich das PDF als Argument angeben')
+            continue
+        pages=subprocess.check_output(['pdftotext','-layout',path,'-']).decode('utf-8').split('\f')
+        for line in rows('belege.txt'):
+            key,ref,_,quote=line.split('|')
+            if ref[0]!=code: continue
+            n=list(map(int,ref[1:].split('–')))
+            text=' '.join(re.sub(r'\b\d+ von \d+\b','',s) for s in pages[n[0]-1:n[-1]])
+            assert norm(quote) in norm(text), (key,ref,quote)
+            assert norm(quote) in norm(pages[n[0]-1]), ('Zielseite',key)
+            count+=1
+    print(count,'Auszüge mit den Originalseiten verglichen')
+
+def audit(page):
+    problems=page.evaluate("""() => {
+      const ids=Array.from(document.querySelectorAll('[id]'), n => n.id);
+      if (new Set(ids).size!==ids.length) return 'Doppelte ID';
+      return Array.from(document.querySelectorAll('a[href^="#"]')).map(a=>a.hash).filter(h=>!ids.includes(h.slice(1)));
+    }""")
+    assert not problems, problems
+    assert page.locator('.qa').count()==30 and page.locator('.law').count()==33
+    assert page.locator('.qa blockquote').count()==30 and page.locator('.route details').count()==7
+    assert page.locator('script[data-goatcounter="https://j0hnhaas.goatcounter.com/count"]').count()==1
+    html=page.content()
+    assert not re.search('Lorem ipsum|@[A-Z]{3,}|TT.MM.JJJJ',html)
+    assert 'type="password"' not in html
+    assert page.evaluate("""() => [...document.querySelectorAll('.citation')].every(c => {
+        const a=c.querySelector('a.inline');
+        return a.hash===c.querySelector('sup a').hash && document.querySelector(a.hash+' .back a[href="#'+c.id+'"]');
+    })""")
+    print(page.locator('.citation').count(),'Verweise und Rücksprünge,',page.locator('.notes li').count(),'Fußnoten')
+    with fitz.open(PDF) as doc:
+        uri={l['uri'] for p in doc for l in p.get_links() if 'uri' in l}
+        html_sources=set(page.locator('article .proof a,article .normlinks a').evaluate_all('(links)=>links.map(a=>a.href)'))
+        assert html_sources <= uri,html_sources-uri
+        assert len(destinations(doc))==8
+        assert not any('file:' in u or 'localhost' in u for u in uri)
+        print(len(html_sources),'gemeinsame Fundstellen-URLs in HTML und PDF')
+
+def interaction(page):
+    page.locator('aside a[href="#fragen"]').click()
+    page.locator('#frage-psychologie summary').click()
+    page.locator('#frage-psychologie sup a').click()
+    assert page.locator('dialog[open] .proof').count()==3
+    page.locator('dialog .info a').click()
+    page.locator('.notes li:target .back a').first.click()
+    assert '#beleg-' in page.url
+    page.locator('.tools [data-dialog=Suche]').click()
+    page.locator('dialog input').fill('Psychologengesetz')
+    page.locator('dialog a[href="#recht-beruf"]').click()
+    page.locator('[data-kind="Änderung"]').click()
+    assert page.locator('.law:visible').count()==5
+    page.evaluate("location.hash='recht-online'")
+    page.locator('#recht-online').wait_for(state='visible')
+    assert page.locator('.law:visible').count()==33
+    page.locator('.tools [data-dialog="Glossar"]').click()
+    assert page.locator('dialog dt').count()>=24
+    page.keyboard.press('Escape')
+    page.locator('.tools [data-dialog="Quellen & Methodik"]').click()
+    assert page.locator('dialog .sources li').count()==5
+    page.keyboard.press('Escape')
+    for section in ['fragen','verfahren','entwurf']:
+        page.locator('[data-toggle='+section+']').click()
+        assert page.locator('#'+section+' details:not([open])').count()==0
+        page.locator('[data-toggle='+section+']').click()
+        assert page.locator('#'+section+' details[open]').count()==0
+    page.goto(PAGE+'#frage-psychologie')
+    page.locator('#frage-psychologie[open]').wait_for()
+    page.set_viewport_size({'width':375,'height':750})
+    page.locator('.menubtn').click()
+    page.locator('#mobile [data-dialog=Arbeitsbereich]').click()
+    assert 'freigeschaltet' in page.locator('dialog').inner_text()
+    page.locator('dialog button').click()
+    page.locator('.menubtn').click()
+    page.locator('#mobile [href="#verfahren"]').click()
+    page.locator('#schritt-ages summary').click()
+    assert page.locator('#schritt-ages[open]').count()
+    page.locator('#schritt-ages a.inline').click()
+    assert 'quellen/gesetzestext.pdf#page=3' in page.locator('dialog .proof a').first.get_attribute('href')
+    page.keyboard.press('Escape')
+    print('Menüs, Dialoge, Filter, Suche, Direktlinks und Quellenfenster geprüft')
+
+def layout(page):
+    page.evaluate("document.querySelectorAll('details').forEach(el => el.open=true)")
+    for width in [320,360,390,540,601,768,830,831,850,999,1024,1130,1366,1920]:
+        page.set_viewport_size({'width':width,'height':800})
+        sizes=page.evaluate("() => [document.documentElement.scrollWidth,document.documentElement.clientWidth]")
+        assert sizes[0]<=sizes[1],(width,sizes)
+        assert page.locator('.mast').evaluate('(m)=>m.scrollWidth <= m.clientWidth+1'),width
+    print('14 Fensterbreiten von 320 bis 1920 Pixel geprüft')
+
+def main():
+    schreiben=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else None
+    originalstellen(schreiben)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+        page=local_page(browser)
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        page.set_default_timeout(4000)
+        page.goto(PAGE)
+        audit(page)
+        interaction(page)
+        layout(page)
+        assert not errors,errors
+        browser.close()
+
+if __name__=='__main__':main()
