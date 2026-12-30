@@ -117,39 +117,112 @@ def notes():
 def glossary():
     return ''.join(f'<dt>{h(a)}</dt><dd>{h(b)}</dd>' for a,b in (s.split('|') for s in rows('glossar.txt')))
 
-def build():
-    toc=[('entwurf','01  Der Gesetzesentwurf'),('verfahren','02  Das Verfahren'),('fragen','03  Fragen & Antworten'),('rechtsrahmen','04  Der Rechtsrahmen'),('quellen','Quellen & Methodik'),('glossar','Glossar'),('impressum','Impressum & Datenschutz'),('fussnoten','Fußnoten')]
-    printtoc='<nav class="only-print tocprint"><h2>Inhalt</h2>'+''.join(f'<a href="#{id}">{h(t)}<span></span></a>' for id,t in toc)+f'<p>Die Verweise im Text führen zu den Fußnoten. <a style="display:inline;border:0" href="{PAGE}">Interaktive Fassung auf GitHub Pages</a></p></nav>'
-    article=insert(read('lesefassung.html')).replace('</section>',printtoc+'</section>',1)
-    article+=insert(read('verfahren.html'))+faq()+laws()
-    article+=read('infos.html').replace('@GLOSSAR',glossary()).replace('@KONTAKT',read('kontakt.html')).replace('@RIS',h(RIS)).replace('@REPO',REPO)
-    article+=notes()
-    css=read('layout.css')+'\n'+read('erweiterung.css')
-    tracking='''<script>window.goatcounter={path:location.pathname,title:document.title,referrer:"",no_events:true};</script>
+LEGAL = {
+    'impressum': 'Impressum & Offenlegung',
+    'datenschutz': 'Datenschutz',
+    'haftungsausschluss': 'Haftungsausschluss',
+}
+TOC = [('entwurf','01  Der Gesetzesentwurf'),('verfahren','02  Das Verfahren'),
+       ('fragen','03  Fragen & Antworten'),('rechtsrahmen','04  Der Rechtsrahmen'),
+       ('quellen','Quellen & Methodik'),('glossar','Glossar'),
+       *LEGAL.items(),('fussnoten','Fußnoten')]
+TITLE = 'Der DiGA-Gesetzentwurf in a nutshell'
+AI = 'Teile der Texte wurden mit ChatGPT erstellt und bearbeitet. John G. Haas trägt die redaktionelle Verantwortung.'
+CREDIT = '(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT 6.3. Astra Max.'
+TRACKING = '''<script>window.goatcounter={path:location.pathname,title:document.title,referrer:"",no_events:true};</script>
 <script data-goatcounter="https://j0hnhaas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'''
+
+def legal_links(current=None):
+    links=[]
+    for slug, title in LEGAL.items():
+        here=' aria-current="page"' if slug==current else ''
+        links.append(f'<a href="{slug}.html"{here}>{h(title)}</a>')
+    return '\n'.join(links)
+
+def footer(current=None):
+    return f'''<footer class="frame"><div class="end"><span>{CREDIT}</span>
+<nav aria-label="Fußbereich">{legal_links(current)}
+<a href="#oben">Zum Seitenanfang</a></nav></div>
+<p>Redaktionelle Lesefassung · Begutachtungsentwurf vom 23. Dezember 2026 · <a href="{REPO}">Dokumentation auf GitHub</a></p></footer>'''
+
+def write_page(body, description, slug=None):
+    title=(LEGAL[slug]+' · ' if slug else '')+TITLE
+    file=slug+'.html' if slug else 'index.html'
+    url=PAGE+file if slug else PAGE
+    styles=['layout.css','rechtstexte.css'] if slug else ['layout.css','erweiterung.css','rechtstexte.css']
+    css='\n'.join(read(path) for path in styles)
+    fallback='' if slug else '<noscript><style>.tools,.menubtn,.filters,.expand-tools{display:none}@media(max-width:830px){aside{display:block;position:static;max-height:none;margin-bottom:32px}}</style></noscript>'
     s=f'''<!doctype html>
 <html lang="de-AT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Der DiGA-Gesetzentwurf in a nutshell</title>
+<title>{h(title)}</title>
 <meta name="author" content="John Haas, Diplompsychologe">
-<meta name="description" content="Österreichs DiGA-Gesetzentwurf vom 23. Dezember 2026 verständlich erklärt. Bewertung, Register, Kostenübernahme, 30 Fragen und der Rechtsrahmen mit Fundstellen.">
-<link rel="canonical" href="{PAGE}">
+<meta name="description" content="{h(description)}">
+<link rel="canonical" href="{url}">
 <style>{css}</style>
-<noscript><style>.tools,.menubtn,.filters,.expand-tools{{display:none}}@media(max-width:830px){{aside{{display:block;position:static;max-height:none;margin-bottom:32px}}}}</style></noscript>
-</head><body id="oben">
-{read('start.html')}
-<article aria-label="Lesefassung">{article}</article></div></main>
-<footer class="frame"><div class="end"><span>(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT 6.3. Astra Max.</span>
-<nav aria-label="Fußbereich"><a href="#impressum">Impressum &amp; Datenschutz</a><a href="#oben">Zum Seitenanfang</a></nav></div>
-<p>Redaktionelle Lesefassung · Begutachtungsentwurf vom 23. Dezember 2026 · <a href="{REPO}">Dokumentation auf GitHub</a></p></footer>
-<dialog aria-labelledby="modal-heading"><div class="d-head"><h2 id="modal-heading"></h2><form method="dialog"><button>Schließen</button></form></div><div id="panel"></div></dialog>
-<script>{read('lesen.js')}</script>
-{tracking}
+{fallback}</head><body id="oben">
+{body}
+{TRACKING}
 </body></html>'''
-    (ROOT/'index.html').write_text(s,encoding='utf-8')
+    (ROOT/file).write_text(s,encoding='utf-8')
+
+def legal_content(slug, in_book=False):
+    """Derselbe Text steht auf der Unterseite und als Kapitel in der Druckfassung."""
+    text=read(slug+'.html').replace('@KONTAKT',read('kontakt.html'))
+    if in_book:
+        text=re.sub(r'<(/?)h([23])\b',lambda m:'<'+m[1]+'h'+str(int(m[2])+1),text)
+    level='h2' if in_book else 'h1'
+    return f'<{level} class="legal-title">{h(LEGAL[slug])}</{level}>\n'+text
+
+def legal_page(slug):
+    content=legal_content(slug)
+    if slug=='datenschutz':
+        sections=[('datenschutz','Bereitstellung und Suche'), ('statistik','Automatische Zugriffsstatistik'),
+                  ('kontakt-und-rechte','Kontakt und Ihre Rechte')]
+    else:
+        sections=re.findall(r'<h2 id="([^"]+)" class="legal-heading">([^<]+)</h2>',content)
+    links='\n'.join(f'<a href="#{key}">{text}</a>' for key,text in sections)
+    desc=re.search(r'<p class="lead">(.*?)</p>',content).group(1)
+    body=f'''<a class="skip" href="#{slug}">Zum Inhalt</a>
+<header><div class="frame mast">
+ <a class="nameplate" href="./"><b>John Haas</b><span>Diplompsychologe</span></a>
+ <a class="return-home" href="./">Zur Lesefassung</a>
+</div></header>
+<main class="frame">
+ <div class="intro">
+  <p class="legal-brand"><a href="./">Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></a></p>
+  <p class="ki-hinweis">{AI}</p>
+  <nav class="legal-nav" aria-label="Rechtliche Hinweise">{legal_links(slug)}</nav>
+ </div>
+ <div class="layout legal-layout">
+  <aside><h2>Auf dieser Seite</h2><nav aria-label="Abschnitte">{links}</nav></aside>
+  <article id="{slug}" class="legal">
+   <p class="legal-stand">Stand <time datetime="2026-12-30">30. Dezember 2026</time></p>
+   {content}
+  </article>
+ </div>
+</main>
+{footer(slug)}'''
+    write_page(body,re.sub(r'<[^>]+>','',desc),slug)
+
+def build():
+    printtoc='<nav class="only-print tocprint"><h2>Inhalt</h2>'+''.join(f'<a href="#{id}">{h(t)}<span></span></a>' for id,t in TOC)+f'<p>Die Verweise im Text führen zu den Fußnoten. <a style="display:inline;border:0" href="{PAGE}">Interaktive Fassung auf GitHub Pages</a></p></nav>'
+    article=insert(read('lesefassung.html')).replace('</section>',printtoc+'</section>',1)
+    article+=insert(read('verfahren.html'))+faq()+laws()
+    article+=read('infos.html').replace('@GLOSSAR',glossary()).replace('@RIS',h(RIS)).replace('@REPO',REPO)
+    for slug in LEGAL:
+        legal_page(slug)
+        article+=f'<section class="only-print legal" id="{slug}" data-page="{slug}.html">\n{legal_content(slug,True)}\n</section>\n'
+    article+=notes()
+    start=read('start.html').replace('@KI',AI).replace('@RECHT',legal_links())
+    body=f'''{start}
+<article aria-label="Lesefassung">{article}</article></div></main>
+{footer()}
+<dialog aria-labelledby="modal-heading"><div class="d-head"><h2 id="modal-heading"></h2><form method="dialog"><button>Schließen</button></form></div><div id="panel"></div></dialog>
+<script>{read('lesen.js')}</script>'''
+    write_page(body,'Österreichs DiGA-Gesetzentwurf vom 23. Dezember 2026 verständlich erklärt. Bewertung, Register, Kostenübernahme, 30 Fragen und der Rechtsrahmen mit Fundstellen.')
     print(f'{len(CITES)} Belegstellen, {len(NOTES)} Fußnoten, {sum(map(len,REFS.values()))} Verweise.')
 if __name__=='__main__':build()
-

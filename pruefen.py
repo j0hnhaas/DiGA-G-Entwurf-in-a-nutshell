@@ -3,7 +3,7 @@ from pathlib import Path
 import os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 import fitz
-from bauen import ROOT, PAGE, DOCS, rows
+from bauen import ROOT, PAGE, DOCS, rows, TOC, LEGAL, AI, CREDIT
 from drucken import PDF, destinations, local_page
 
 def norm(s):
@@ -49,7 +49,12 @@ def audit(page):
         uri={l['uri'] for p in doc for l in p.get_links() if 'uri' in l}
         html_sources=set(page.locator('article .proof a,article .normlinks a').evaluate_all('(links)=>links.map(a=>a.href)'))
         assert html_sources <= uri,html_sources-uri
-        assert len(destinations(doc))==8
+        pages=destinations(doc)
+        assert len(pages)==len(TOC)
+        chapters={title:page for level,title,page in doc.get_toc() if level==2}
+        assert all(chapters.get(title)==num for (key,title),num in zip(TOC,pages) if key in LEGAL)
+        assert AI in norm(doc[0].get_text())
+        assert '365 Tagen' in ' '.join(norm(p.get_text()) for p in doc)
         assert not any('file:' in u or 'localhost' in u for u in uri)
         print(len(html_sources),'gemeinsame Fundstellen-URLs in HTML und PDF')
 
@@ -105,6 +110,38 @@ def layout(page):
         assert page.locator('.mast').evaluate('(m)=>m.scrollWidth <= m.clientWidth+1'),width
     print('14 Fensterbreiten von 320 bis 1920 Pixel geprüft')
 
+def rechtstexte(page):
+    page.goto(PAGE)
+    original={slug:norm(page.locator('#'+slug).text_content()) for slug in LEGAL}
+    assert AI == page.locator('.ki-hinweis').text_content()
+    page.goto(PAGE+'#impressum')
+    page.locator('#impressum address').wait_for(state='visible')
+    for slug,title in LEGAL.items():
+        page.locator(f'footer a[href="{slug}.html"]').click()
+        page.wait_for_url(PAGE+slug+'.html')
+        assert page.locator('h1').all_text_contents()==[title]
+        assert norm(page.locator('.legal').evaluate("""node=>Array.from(node.children)
+          .filter(n=>!n.classList.contains('legal-stand')).map(n=>n.textContent).join(' ')"""))==original[slug]
+        assert page.locator('.ki-hinweis').text_content()==AI
+        assert page.locator('footer .end > span').text_content()==CREDIT
+        assert page.locator('script[data-goatcounter="https://j0hnhaas.goatcounter.com/count"]').count()==1
+        assert page.locator('footer nav a[href$=".html"]').count()==len(LEGAL)
+        assert page.locator('.legal-nav a[aria-current="page"]').get_attribute('href')==slug+'.html'
+        assert page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
+        for width in [320,375,430,768,830,831,1024,1366]:
+            page.set_viewport_size({'width':width,'height':750})
+            assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'),(slug,width)
+        if slug=='datenschutz':
+            page.locator('.legal a[href="#kontakt-und-rechte"]').click()
+            page.locator('#kontakt-und-rechte:target').wait_for()
+    page.locator('.return-home').click()
+    page.wait_for_url(PAGE)
+    page.locator('.tools [data-dialog=Suche]').click()
+    page.locator('dialog input').fill('GoatCounter')
+    page.locator('dialog a[href="datenschutz.html"]').click()
+    page.wait_for_url(PAGE+'datenschutz.html')
+    print('Rechtstexte, Fußzeilen, Direktlinks, Suchergebnis und acht Fensterbreiten je Unterseite geprüft')
+
 def main():
     schreiben=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else None
     originalstellen(schreiben)
@@ -118,6 +155,7 @@ def main():
         audit(page)
         interaction(page)
         layout(page)
+        rechtstexte(page)
         assert not errors,errors
         browser.close()
 

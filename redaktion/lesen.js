@@ -65,7 +65,7 @@
   const dialog = one('dialog'), panel = byID('panel');
   const normal = s => s.toLocaleLowerCase('de-AT').normalize('NFD').replace(/\p{M}/gu,'')
     .replace(/\u00ad/g,'').replace(/ß/g,'ss').replace(/§\s*/g,'§').trim().replace(/\s+/g,' ');
-  const articles = all('#kurz,.part,article details[id],.law').map(node => {
+  const articles = all('#kurz,.part,article details[id],.law,.legal[data-page]').map(node => {
     const label = one('h2,summary,h3,th a',node).textContent.trim();
     const chapter = node.closest('.chapter');
     const section = node.closest('.group,.lawgroup');
@@ -73,7 +73,7 @@
     const prefix = chapter && chapter.id !== node.id ? one('h2',chapter).textContent.slice(0,2)+' · ' : '';
     const body = node.cloneNode(true);
     for (const el of all('sup,.perma',body)) el.remove();
-    return {id:node.id,label:prefix+label,content:normal(group+' '+body.textContent)};
+    return {id:node.id,page:node.dataset.page,label:prefix+label,content:normal(group+' '+body.textContent)};
   });
   function search() {
     const input = make('input'), list = make('ul'), info = make('p');
@@ -95,7 +95,9 @@
       info.textContent = hits.length === 0 ? 'Keine Treffer. Versuche einen kürzeren Suchbegriff.' : hits.length + ' Treffer';
       for (const hit of hits) {
         const li = make('li');
-        li.append(makeLink(hit.id,hit.label));
+        const link = makeLink(hit.id,hit.label);
+        if (hit.page) link.href = hit.page;
+        li.append(link);
         list.append(li);
       }
     }

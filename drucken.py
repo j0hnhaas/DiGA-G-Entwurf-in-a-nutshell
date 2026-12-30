@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 import fitz
 from playwright.sync_api import sync_playwright
-from bauen import ROOT, PAGE
+from bauen import ROOT, PAGE, TOC, LEGAL
 
 PDF = ROOT / 'DiGA-G-Lesefassung.pdf'
 FOOTER = """<div style="width:100%;margin:0 18mm 5mm;font:9pt Arial,sans-serif;color:#465564;display:flex;justify-content:space-between;border-top:1px solid #ccd3d8;padding-top:2mm">
@@ -14,8 +14,9 @@ def local_page(browser):
     page=browser.new_page(viewport={'width':1366,'height':920},locale="de-AT")
     # Dateien wie auf GitHub Pages adressieren. Keine echten Statistikaufrufe.
     def local(route):
-        if route.request.url == PAGE:
-            route.fulfill(path=ROOT/'index.html',content_type='text/html; charset=utf-8')
+        url=route.request.url.split('#',1)[0]
+        if url==PAGE or url in {PAGE+slug+'.html' for slug in LEGAL}:
+            route.fulfill(path=ROOT/(url[len(PAGE):] or 'index.html'),content_type='text/html; charset=utf-8')
         elif route.request.url == 'https://gc.zgo.at/count.js':
             route.fulfill(body='',content_type='application/javascript')
         else:
@@ -28,7 +29,7 @@ def print_page(page):
                     tagged=True, display_header_footer=True, header_template='<span></span>',footer_template=FOOTER)
 
 def destinations(doc):
-    toc = ('entwurf','verfahren','fragen','rechtsrahmen','quellen','glossar','impressum','fussnoten')
+    toc = [key for key, title in TOC]
     pages = {lk.get('nameddest'):lk['page']+1 for lk in doc[0].get_links() if lk.get('page',-1)>0}
     if all(key in pages for key in toc):
         return [pages[key] for key in toc]
@@ -47,7 +48,7 @@ def drucken():
         with fitz.open('pdf',pdf) as doc:
             nums=destinations(doc)
             print('Inhalt',nums)
-            assert len(nums) == 8, 'Inhaltsverzeichnis prüfen'
+            assert len(nums) == len(TOC), 'Inhaltsverzeichnis prüfen'
             page.eval_on_selector_all('.tocprint a > span','(els,nums) => els.forEach((s,i)=>s.textContent=nums[i])',nums)
             pdf=print_page(page)
         with fitz.open('pdf',pdf) as doc:
@@ -57,10 +58,19 @@ def drucken():
             assert all(p.get_text().strip() for p in doc)
             toc = doc.get_toc()
             for item in toc:
+                # Chromium kann Überschriften unmittelbar nach einem Seitenwechsel doppelt melden.
+                title=item[1]
+                if title and title[:len(title)//2] == title[len(title)//2:]:
+                    item[1]=title[:len(title)//2]
                 for num,title in zip(['01','02','03','04'],['Der Gesetzesentwurf','Das Verfahren','Fragen & Antworten','Der Rechtsrahmen']):
                     if item[1].startswith(num) and title in item[1]:
                         item[1]=num+'   '+title
             if toc:
+                # <summary> erzeugt kein eigenes Lesezeichen für Quellen und Glossar.
+                for (key,title),num in zip(TOC,nums):
+                    if key in ('quellen','glossar') and not any(entry[1]==title for entry in toc):
+                        pos=next(i for i,entry in enumerate(toc) if entry[2]>=num)
+                        toc.insert(pos,[2,title,num])
                 doc.set_toc(toc)
             doc.set_metadata({**doc.metadata, 'author':'John Haas, Diplompsychologe', 'subject':'Lesefassung zum Begutachtungsentwurf vom 23. Dezember 2026'})
             doc.save(PDF, garbage=3,deflate=True)

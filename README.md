@@ -29,9 +29,9 @@ Ergänzende Links zu geltenden Vorschriften können neuere Fassungen anzeigen. E
 
 ## Bearbeiten und prüfen
 
-GitHub Pages stellt die fertige Datei `index.html`, die Druckfassung und die Quellen aus dem Hauptverzeichnis bereit. Für die Textarbeit dienen die Quelldateien unter `redaktion/`. Änderungen an der erzeugten HTML-Datei gehen beim nächsten Lauf verloren.
+GitHub Pages stellt die Lesefassung, drei rechtliche Unterseiten, die Druckfassung und die Quellen bereit. Für die Textarbeit dienen die Quelldateien unter `redaktion/`. Änderungen an den erzeugten HTML-Dateien im Hauptverzeichnis gehen beim nächsten Lauf verloren.
 
-1. Texte in `lesefassung.html`, `verfahren.html`, `fragen.txt`, `recht.txt` und `glossar.txt` bearbeiten. Die Startseite und die Angaben zum Projekt stehen in `start.html`, `infos.html` und `kontakt.html`.
+1. Texte in `lesefassung.html`, `verfahren.html`, `fragen.txt`, `recht.txt` und `glossar.txt` bearbeiten. Die Startseite und die Angaben zum Projekt stehen in `start.html` und `infos.html`. Die Vorlagen `impressum.html`, `datenschutz.html` und `haftungsausschluss.html` werden jeweils für die eigene Unterseite, die lokale Suche und die Druckfassung verwendet. Die Anschrift im Impressum kommt aus `kontakt.html`.
 2. Belege in `belege.txt` angeben. Die erste Spalte enthält die Kennung, die zweite Dokument und PDF-Seite, danach folgen Fundstelle und Originalauszug. G steht für Gesetzestext, E für Erläuterungen, W für WFA, T für Textgegenüberstellung und S für Schreiben. Im Lesetext erzeugt etwa `{frist:§ 6 Abs. 2}` eine verlinkte Fußnote. Externe Normlinks stehen in `links.json`.
 3. Mit Python 3 die Lesefassung erstellen. Für die PDF-Ausgabe und die Prüfungen werden Playwright mit Chromium, PyMuPDF und das Programm `pdftotext` aus Poppler benötigt. Die Browserprüfungen laufen lokal ohne Analyseaufrufe.
 
@@ -45,7 +45,9 @@ python pruefen.py
 
 Die Umgebungsvariable `CHROMIUM` kann auf eine vorhandene Chromium-Datei zeigen. Für den zusätzlichen Abgleich der drei Belege aus dem Schreiben kann dessen lokaler PDF-Pfad als Argument an `pruefen.py` übergeben werden. Für ähnliche Seitenumbrüche empfehlen sich Arial und Times New Roman oder ihre metrischen Entsprechungen Liberation Sans und Liberation Serif. Das Skript berechnet das Inhaltsverzeichnis aus den PDF-Sprungzielen.
 
-Die Website verwendet lokale Systemschriften, eine Suche im Browser und GoatCounter für die Reichweitenmessung. [Impressum und Datenschutz](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#impressum) · [Änderungsverlauf](https://github.com/j0hnhaas/DiGA-G-Entwurf-in-a-nutshell/commits/main/)
+Die Website verwendet lokale Systemschriften und eine Suche im Browser. Alle vier HTML-Seiten laden GoatCounter automatisch. Die Unterseiten sind über die Navigation und die Fußzeile erreichbar. Der bisherige Direktlink `#impressum` zeigt das Impressum weiterhin in der Lesefassung.
+
+[Impressum & Offenlegung](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/impressum.html) · [Datenschutz](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/datenschutz.html) · [Haftungsausschluss](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/haftungsausschluss.html) · [Änderungsverlauf](https://github.com/j0hnhaas/DiGA-G-Entwurf-in-a-nutshell/commits/main/)
 
 ## Redaktion
 
