@@ -32,6 +32,12 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V4)'
+LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
+def brand(target):
+    return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'
+            '<span>Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></span></a>')
+
 NOTES={}
 REFS=defaultdict(list)
 def cite(keys, title, extra='-'):
@@ -58,11 +64,12 @@ def faq():
     out=[heading('fragen','03','Fragen & Antworten'),
          '<p>30 Fragen aus der Praxis. Jede Antwort enthält einen Auszug aus dem Entwurf oder den Materialien. Die hochgestellte Zahl führt zur Fundstelle.</p>',
          '<div class="expand-tools"><button data-toggle="fragen">Alle Antworten öffnen</button></div>']
-    n=0
+    n=groups=0
     for line in rows('fragen.txt'):
         if line.startswith('@'):
             if n: out.append('</div>')
-            out.append('<div class="group"><h3>'+h(line[1:])+'</h3>')
+            groups+=1
+            out.append(f'<div class="group" id="fragen-thema-{groups}"><h3>'+h(line[1:])+'</h3>')
             continue
         slug,question,answer,short,keys=line.split('|')
         id='frage-'+slug
@@ -91,11 +98,12 @@ def laws():
          '<div class="filters" role="group" aria-label="Nach Art des Bezugs filtern">'+
          ''.join(f'<button data-kind="{l}" aria-pressed="{str(i==0).lower()}">{l}</button>' for i,l in enumerate(labels))+
          '</div><p role="status" id="treffer" class="aside-text">33 Bezüge</p>']
-    n=0
+    n=groups=0
     for line in rows('recht.txt'):
         if line.startswith('@'):
             if n: out.append('</tbody></table></div>')
-            out.append(f'<div class="lawgroup"><h3>{h(line[1:])}</h3><table aria-label="{h(line[1:])}"><thead><tr><th scope="col">Vorschrift oder Quelle</th><th scope="col">Bedeutung für DiGA</th><th scope="col">Fundstelle</th></tr></thead><tbody>')
+            groups+=1
+            out.append(f'<div class="lawgroup" id="recht-thema-{groups}"><h3>{h(line[1:])}</h3><table aria-label="{h(line[1:])}"><thead><tr><th scope="col">Vorschrift oder Quelle</th><th scope="col">Bedeutung für DiGA</th><th scope="col">Fundstelle</th></tr></thead><tbody>')
             continue
         slug,kind,name,text,short,keys,urls=line.split('|')
         assert kind in labels[1:]
@@ -106,7 +114,8 @@ def laws():
     return '\n'.join(out+['</tbody></table></div></section>'])
 
 def notes():
-    out=['<section id="fussnoten" class="notes"><h2>Fußnoten</h2><ol>']
+    out=['<section id="fussnoten" class="notes"><details><summary><h2>Fußnoten</h2>'
+         f'<small>{len(NOTES)} Belege</small></summary><div><ol>']
     for (keys,ext),i in NOTES.items():
         src=[]
         for k in keys:
@@ -117,7 +126,7 @@ def notes():
             s+='<div class="normlinks">'+other(ext)+'</div>'
         back=''.join(f'<a href="#{aid}">Textstelle{(" "+str(j)) if len(REFS[i])>1 else ""}</a>' for j,aid in enumerate(REFS[i],1))
         out.append(f'<li id="fn-{i}">{s}<span class="back">Zurück zu {back}</span></li>')
-    return '\n'.join(out+['</ol></section>'])
+    return '\n'.join(out+['</ol></div></details></section>'])
 
 def glossary():
     return ''.join(f'<dt>{h(a)}</dt><dd>{h(b)}</dd>' for a,b in (s.split('|') for s in rows('glossar.txt')))
@@ -131,6 +140,8 @@ TOC = [('entwurf','01  Der Gesetzentwurf'),('verfahren','02  Das Verfahren'),
        ('fragen','03  Fragen & Antworten'),('rechtsrahmen','04  Der Rechtsrahmen'),
        ('quellen','Quellen & Methodik'),('glossar','Glossar'),
        *LEGAL.items(),('fussnoten','Fußnoten')]
+STANDRECHT = {slug:'<time datetime="2026-12-30">30. Dezember 2026</time>' for slug in LEGAL}
+STANDRECHT['datenschutz'] = '<time datetime="2026-12-31">31. Dezember 2026</time>'
 TITLE = 'Der DiGA-Gesetzentwurf in a nutshell'
 BYLINE = 'Ein quellenbasierter Überblick samt einer strukturierten Analyse von Mag. John Haas, Diplompsychologe - unterstützt von ChatGPT Astra 6.3 Max'
 CREDIT = '(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT 6.3. Astra Max.'
@@ -160,9 +171,9 @@ def write_page(body, description, slug=None):
     title=(LEGAL[slug]+' · ' if slug else '')+TITLE
     file=slug+'.html' if slug else 'index.html'
     url=PAGE+file if slug else PAGE
-    styles=['layout.css','rechtstexte.css'] if slug else ['layout.css','erweiterung.css','rechtstexte.css']
+    styles=['layout.css','rechtstexte.css','kopf.css'] if slug else ['layout.css','erweiterung.css','rechtstexte.css','kopf.css']
     css='\n'.join(read(path) for path in styles)
-    fallback='' if slug else '<noscript><style>.tools,.menubtn,.filters,.expand-tools{display:none}@media(max-width:830px){aside{display:block;position:static;max-height:none;margin-bottom:32px}}</style></noscript>'
+    fallback='' if slug else '<noscript><style>.tools,.mtools,.filters,.expand-tools{display:none}@media(max-width:830px){aside{display:block;position:static;max-height:none;margin-bottom:32px}}</style></noscript>'
     s=f'''<!doctype html>
 <html lang="de-AT">
 <head>
@@ -173,8 +184,22 @@ def write_page(body, description, slug=None):
 <meta name="author" content="John Haas, Diplompsychologe">
 <meta name="description" content="{h(description)}">
 <link rel="canonical" href="{url}">
+<link rel="icon" type="image/svg+xml" href="bilder/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="bilder/symbol-32.png">
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:site_name" content="{h(TITLE)}">
+<meta property="og:title" content="{h(title)}">
+<meta property="og:description" content="{h(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{PAGE}bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Handy mit Paragraphenzeichen, daneben der Titel {h(TITLE)}">
+<meta name="twitter:card" content="summary_large_image">
 <style>{css}</style>
-{fallback}</head><body id="oben">
+{fallback}</head><body id="oben"{' class="legal-page"' if slug else ""}>
 {body}
 {TRACKING}
 </body></html>'''
@@ -199,18 +224,18 @@ def legal_page(slug):
     desc=re.search(r'<p class="lead">(.*?)</p>',content).group(1)
     body=f'''<a class="skip" href="#{slug}">Zum Inhalt</a>
 <header><div class="frame mast">
- <a class="return-home" href="./">Zur Lesefassung</a>
+ {brand("./")}
+ <nav class="tools" aria-label="Nachschlagen"><a class="return-home" href="./">Zur Lesefassung</a><a class="keep" href="./#suche">Suche</a><a href="./#glossar">Glossar</a><a href="./#quellen">Quellen</a></nav>
 </div></header>
 <main class="frame">
  <div class="intro">
-  <p class="legal-brand"><a href="./">Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></a></p>
   <p class="legal-byline byline">{byline()}</p>
   <nav class="legal-nav" aria-label="Rechtliche Hinweise">{legal_links(slug)}</nav>
  </div>
  <div class="layout legal-layout">
   <aside><h2>Auf dieser Seite</h2><nav aria-label="Abschnitte">{links}</nav></aside>
   <article id="{slug}" class="legal">
-   <p class="legal-stand">Stand <time datetime="2026-12-30">30. Dezember 2026</time></p>
+   <p class="legal-stand">Stand {STANDRECHT[slug]}</p>
    {content}
   </article>
  </div>
@@ -220,7 +245,7 @@ def legal_page(slug):
 
 def build():
     printtoc='<nav class="only-print tocprint"><h2>Inhalt</h2>'+''.join(f'<a href="#{id}">{h(t)}<span></span></a>' for id,t in TOC)+f'<p>Die Verweise im Text führen zu den Fußnoten. <a style="display:inline;border:0" href="{PAGE}">Interaktive Fassung auf GitHub Pages</a></p></nav>'
-    article=insert(read('lesefassung.html')).replace('</section>',printtoc+'</section>',1)
+    article=insert(read('lesefassung.html').replace('@RIS',h(RIS))).replace('</section>',printtoc+'</section>',1)
     article+=insert(read('verfahren.html'))+faq()+laws()
     article+=read('infos.html').replace('@GLOSSAR',glossary()).replace('@RIS',h(RIS)).replace('@REPO',REPO)
     for slug in LEGAL:
@@ -228,6 +253,7 @@ def build():
         article+=f'<section class="only-print legal" id="{slug}" data-page="{slug}.html">\n{legal_content(slug,True)}\n</section>\n'
     article+=notes()
     start=read('start.html').replace('@BYLINE',byline()).replace('@RECHT',legal_links())
+    start=start.replace('@LOGO',brand('#oben')).replace('@STAND',STAND).replace('@RIS',h(RIS))
     body=f'''{start}
 <article aria-label="Lesefassung">{article}</article></div></main>
 {footer()}

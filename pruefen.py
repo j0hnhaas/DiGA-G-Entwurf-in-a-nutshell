@@ -29,13 +29,16 @@ def originalstellen(schreiben):
 
 def audit(page):
     labels=['Begutachtungsentwurf:', 'Ende der Begutachtungsfrist:', 'Analysestand:']
-    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V3)']
+    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V4)']
     assert page.locator('.metadata b').all_text_contents()==labels
     assert page.locator('.metadata > span').all_text_contents()==[k+' '+v for k,v in zip(labels,dates)]
-    assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen & Methodik']
+    assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen','Teilen']
+    assert page.locator('header .brand').get_attribute('href')=='#oben'
+    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V4)'
+    assert (ROOT/'bilder'/'vorschau.png').exists() and page.locator('meta[property="og:image"]').get_attribute('content')==PAGE+'bilder/vorschau.png'
     assert page.locator('header .nameplate,.intro .category,.intro .ki-hinweis').count()==0
     assert page.locator('.intro .standfirst').text_content()==BYLINE
-    assert page.locator('.metadata a').text_content()=='Original im RIS'
+    assert page.locator('.facts > a').text_content()=='Original im RIS'
     problems=page.evaluate("""() => {
       const ids=Array.from(document.querySelectorAll('[id]'), n => n.id);
       if (new Set(ids).size!==ids.length) return 'Doppelte ID';
@@ -76,6 +79,8 @@ def interaction(page):
     page.locator('.notes li:target .back a').first.click()
     assert '#beleg-' in page.url
     page.locator('.tools [data-dialog=Suche]').click()
+    page.locator('dialog input').fill('§ 5')
+    assert '§ 5' in page.locator('dialog .hit mark').all_text_contents()
     page.locator('dialog input').fill('Psychologengesetz')
     page.locator('dialog a[href="#recht-beruf"]').click()
     page.locator('[data-kind="Änderung"]').click()
@@ -98,7 +103,7 @@ def interaction(page):
     page.locator('#frage-psychologie[open]').wait_for()
     page.set_viewport_size({'width':375,'height':750})
     page.locator('.menubtn').click()
-    assert page.locator('#mobile [data-dialog]').all_text_contents()==['Suche','Glossar','Quellen & Methodik']
+    assert page.locator('#mobile [data-dialog]').all_text_contents()==['Glossar','Quellen','Teilen']
     page.locator('#mobile [data-dialog=Glossar]').click()
     assert page.locator('dialog dt').count()>=24
     page.locator('dialog button').click()
@@ -111,13 +116,69 @@ def interaction(page):
     page.keyboard.press('Escape')
     print('Menüs, Dialoge, Filter, Suche, Direktlinks und Quellenfenster geprüft')
 
+def navigation(browser):
+    """Unterpunkte, Teilen, Fußnoten und Fristanzeige."""
+    page=local_page(browser); page.set_default_timeout(4000)
+    page.goto(PAGE)
+    assert page.locator('.notes details:not([open])').count()==1
+    current=lambda: page.locator('aside [aria-current]').all_text_contents()
+    for hash,expected in [('fragen-thema-3',['03Fragen & Antworten','Gesundheitsberufe und Psychologie']),
+                          ('schritt-ages',['02Das Verfahren','AGES']),('recht-thema-2',['04Der Rechtsrahmen','Medizinprodukte und technische Standards'])]:
+        page.evaluate("h=>location.hash=h",hash)
+        page.wait_for_function("t=>[...document.querySelectorAll('aside [aria-current]')].at(-1)?.textContent===t",arg=expected[-1])
+        assert current()==expected,current()
+        top=page.locator('#'+hash).evaluate("n=>n.getBoundingClientRect().top-document.querySelector('header').offsetHeight")
+        assert 0<=top<60,(hash,top)
+    share=page.locator('.tools [data-dialog=Teilen]')
+    y=page.evaluate('scrollY')
+    box=share.bounding_box()
+    page.mouse.click(box['x']+5,box['y']+15)
+    assert page.locator('#teilen').is_visible() and page.evaluate('scrollY')==y
+    links=page.locator('#teilen a').evaluate_all('a=>a.map(x=>[x.textContent,x.href])')
+    assert [n for n,_ in links]==['LinkedIn','WhatsApp','Facebook','E-Mail']
+    assert all('j0hnhaas.github.io%2FDiGA-G-Entwurf-in-a-nutshell%2F' in u for _,u in links)
+    page.keyboard.press('Escape')
+    assert not page.locator('#teilen').is_visible()
+    page.evaluate("location.hash='frage-psychologie'")
+    page.locator('#frage-psychologie [data-share]').click()
+    assert all('%23frage-psychologie' in u for u in page.locator('#panel .share a').evaluate_all('a=>a.map(x=>x.href)'))
+    page.keyboard.press('Escape')
+    page.goto(PAGE+'datenschutz.html')
+    page.locator('.tools a[href="./#suche"]').click()
+    page.locator('dialog[open] input').wait_for()
+    page.close()
+    for now,text,open_ in [('2026-12-31T12:00:00Z','noch 18 Tage',True),('2027-01-17T12:00:00Z','noch 1 Tag',True),
+                           ('2027-01-18T22:30:00Z','letzter Tag',True),('2027-01-18T23:30:00Z','Frist beendet',False)]:
+        page=local_page(browser); page.set_default_timeout(4000)
+        page.clock.set_fixed_time(now)
+        page.goto(PAGE)
+        assert page.locator('#rest strong').text_content()==text
+        assert page.locator('[data-frist=offen]').is_visible()==open_ and page.locator('[data-frist=beendet]').is_visible()!=open_
+        page.close()
+    page=local_page(browser); page.set_default_timeout(4000)
+    page.set_viewport_size({'width':375,'height':750})
+    page.goto(PAGE+'#frage-psychologie')
+    page.wait_for_function("[...document.querySelectorAll('#mobile .sub [aria-current]')].at(-1)?.textContent==='Gesundheitsberufe und Psychologie'")
+    page.goto(PAGE+'#recht-thema-2')
+    page.locator('.where').click()
+    assert page.locator('.where > span').first.text_content()=='04 Der Rechtsrahmen'
+    page.locator('#mobile a[href="#recht-thema-3"]').click()
+    page.locator('#mobile').wait_for(state='hidden')
+    page.close()
+    print('Unterpunkte, Teilen, Fußnoten, Fristanzeige und Kapitelleiste geprüft')
+
 def layout(page):
     page.evaluate("document.querySelectorAll('details').forEach(el => el.open=true)")
+    page.evaluate('document.activeElement.blur();scrollTo(0,0)')
+    page.wait_for_function("!document.body.classList.contains('lesen')")
     for width in [320,360,390,540,601,768,830,831,850,999,1024,1130,1366,1920]:
         page.set_viewport_size({'width':width,'height':800})
         sizes=page.evaluate("() => [document.documentElement.scrollWidth,document.documentElement.clientWidth]")
         assert sizes[0]<=sizes[1],(width,sizes)
         assert page.locator('.mast').evaluate('(m)=>m.scrollWidth <= m.clientWidth+1'),width
+        assert page.locator('.facts').is_visible()
+        assert page.locator('.msearch' if width<=830 else '.tools [data-dialog=Suche]').is_visible(),width
+        assert page.locator('.facts').evaluate('(m)=>m.scrollWidth <= m.clientWidth+1'),width
     print('14 Fensterbreiten von 320 bis 1920 Pixel geprüft')
 
 def rechtstexte(page):
@@ -164,6 +225,7 @@ def main():
         page.goto(PAGE)
         audit(page)
         interaction(page)
+        navigation(browser)
         layout(page)
         rechtstexte(page)
         assert not errors,errors

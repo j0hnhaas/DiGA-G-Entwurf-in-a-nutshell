@@ -8,6 +8,20 @@
 <meta name="author" content="John Haas, Diplompsychologe">
 <meta name="description" content="Der DiGA-Gesetzentwurf in a nutshell ist eine unabhängige, nicht kommerzielle Fachpublikation aus Österreich.">
 <link rel="canonical" href="https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/impressum.html">
+<link rel="icon" type="image/svg+xml" href="bilder/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="bilder/symbol-32.png">
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:site_name" content="Der DiGA-Gesetzentwurf in a nutshell">
+<meta property="og:title" content="Impressum &amp; Offenlegung · Der DiGA-Gesetzentwurf in a nutshell">
+<meta property="og:description" content="Der DiGA-Gesetzentwurf in a nutshell ist eine unabhängige, nicht kommerzielle Fachpublikation aus Österreich.">
+<meta property="og:url" content="https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/impressum.html">
+<meta property="og:image" content="https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Handy mit Paragraphenzeichen, daneben der Titel Der DiGA-Gesetzentwurf in a nutshell">
+<meta name="twitter:card" content="summary_large_image">
 <style>:root{
  --serif:"Times New Roman",Times,"Liberation Serif",serif;
  --sans:Arial,"Liberation Sans",Helvetica,sans-serif;
@@ -168,9 +182,6 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
 .end a,.return-home{text-underline-offset:.23em}
 .end a[aria-current]{color:var(--ink)}
 .end+p{font-size:.91rem;color:var(--muted);margin-top:13px}
-.legal-brand{font:400 clamp(1.7rem,4.4vw,3.43rem)/1.1 var(--serif);letter-spacing:-.036em;margin-bottom:10px}
-.legal-brand a{color:var(--ink);text-decoration:none}
-.legal-brand em{white-space:nowrap}
 .return-home{font-size:.96rem}
 .legal-nav{border-block:1px solid var(--rule);column-gap:30px;row-gap:0;font-size:1.04rem;line-height:1.35}
 .legal-nav a{color:var(--ink);text-decoration:none;padding:.9rem 0 calc(.9rem - 2px);border-bottom:2px solid transparent}
@@ -220,7 +231,6 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
 }
 @media screen and (max-width:460px){
  .legal-nav{column-gap:18px}
- .legal-brand em{display:block}
 }
 @media screen and (max-width:365px){
  .legal-nav{font-size:.93rem;column-gap:12px}
@@ -232,7 +242,6 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
  .tocprint a{font-size:10.4pt;line-height:1.25;padding:1.14mm 0}
  .tocprint p{margin-top:2.5mm}
  .legal-nav,.return-home,.legal-stand,.end nav,.skip{display:none}
- .legal-brand{font-size:17pt}
  .only-print.legal,.legal-part{break-before:page}
  .legal-part,.legal-layout{padding:0;margin:0;border:0}
  .legal{max-width:none}
@@ -244,15 +253,102 @@ dialog::backdrop{background:rgba(16,25,36,.34)}
  .legal .distinct{break-inside:avoid;margin:3.2mm 0;padding:1mm 0 1mm 3mm}
  .legal .note,.legal .links{font-size:10pt}
  .legal a{color:#174e77;text-decoration:none}
-}</style>
-</head><body id="oben">
+}
+/* Fixer Seitenkopf mit Logo, Werkzeugen und Eckdaten. Gilt für alle vier Seiten. */
+:root{--head:101px;scroll-padding-top:calc(var(--head) + 24px)}
+.mast{justify-content:space-between;gap:20px;min-height:64px;border:0;position:relative}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 1.55rem/1.1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.brand:hover{color:var(--ink);text-decoration:none}
+.brand:hover strong{color:var(--blue)}
+.brand svg{width:42px;height:42px;flex:none}
+.mtools,.msearch{display:none}
+.tools [aria-expanded=true]{color:var(--blue)}
+.status{border-block:1px solid var(--rule);font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts{display:flex;align-items:center;gap:6px 28px;min-height:35px;white-space:nowrap}
+.facts b{color:var(--body);font-weight:600}
+.facts strong{color:var(--blue)}
+.facts a:last-child{margin-left:auto}
+.facts .rest a{text-decoration:none}
+.facts .rest a:hover{text-decoration:underline}
+.where{display:none}
+.legal-page{--head:65px}
+.legal-page header{border-bottom:1px solid var(--rule)}
+.intro{padding-top:26px}
+.standfirst{font-size:clamp(1.12rem,1.5vw,1.25rem)}
+.pop{position:absolute;right:0;top:calc(100% - 8px);width:250px;background:#fff;border:1px solid var(--rule);box-shadow:0 8px 24px rgba(16,25,36,.14);padding:6px 20px;z-index:6}
+.share{list-style:none;margin:0;padding:0}
+.share li{border-bottom:1px solid var(--faint)}
+.share li:last-child{border:0}
+.share a,.share button,#panel .share a,#panel .share button{display:block;width:100%;text-align:left;padding:11px 0;color:var(--body);text-decoration:none;font-size:1rem}
+.share a:hover,.share button:hover,#panel .share a:hover,#panel .share button:hover{color:var(--blue);text-decoration:underline}
+.share input{width:100%;padding:8px;margin:6px 0;border:1px solid var(--muted);font-size:.9rem}
+/* Unterpunkte im Inhaltsverzeichnis */
+.sub{padding:5px 0 9px;border-bottom:1px solid var(--faint)}
+.contents .sub a{display:block;min-height:0;border:0;padding:6px 0 6px 33px;font-size:.93rem;line-height:1.3}
+#kurz-unterpunkte a{padding-left:0}
+/* Eingeklappte Fußnoten */
+.notes details,.notes details:first-child{border:0}
+.notes summary{padding:0}
+.notes summary h2{margin:0}
+.notes summary small{margin-left:auto;font-weight:400;font-size:.94rem;color:var(--muted)}
+.notes details>div{padding:12px 0 0}
+/* Suchtreffer */
+#panel .hit{margin:-6px 0 12px;font-size:.96rem;line-height:1.45;color:var(--muted)}
+mark{background:#dcebf5;color:var(--ink);padding:0 1px}
+button.perma{margin-left:18px}
+@media screen{
+ .intro h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+}
+@media screen and (max-width:999px){.facts{gap:6px 20px}.facts .draft{display:none}}
+@media screen and (max-width:830px){
+ :root{--head:95px}
+ .mast{min-height:54px;gap:12px}
+ .brand{font-size:1.08rem;gap:8px}
+ .brand svg{width:36px;height:36px}
+ .brand em{display:block}
+ .mtools{display:flex;gap:16px;align-items:center}
+ .msearch{display:block;color:var(--blue);padding:10px 0}
+ .menubtn[aria-expanded=true]{order:2}
+ .mtools:has([aria-expanded=true]) .msearch{display:none}
+ .facts{min-height:39px;justify-content:space-between}
+ .facts .state,.ris{display:none}
+ .lesen .facts{display:none}
+ .lesen .where{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:39px;color:var(--body);text-align:left}
+ .where span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .where span:last-child{color:var(--blue);flex:none}
+ .legal-page{--head:55px}
+ .legal-page .tools{display:flex}
+ .legal-page .tools a:not(.keep){display:none}
+ .mobile-nav .share{display:none}
+ .chapter p,.chapter li,.notes li,.legal p,.legal li,#panel dd,.end span,td,blockquote{hyphens:manual}
+ @supports (hyphenate-limit-chars:14 5 5){
+  .chapter p,.chapter li,.notes li,.legal p,.legal li,#panel dd,.end span,td,blockquote{hyphens:auto;hyphenate-limit-chars:14 5 5}
+ }
+}
+@media screen and (max-width:380px){
+ .brand{font-size:.9rem;gap:6px}
+ .brand svg{width:30px;height:30px}
+ .mtools{gap:11px;font-size:.92rem}.menubtn{font-size:inherit}
+ .status{font-size:.83rem}
+ .facts>a{display:none}
+}
+@media screen and (max-width:350px){.mast{gap:8px}.brand{font-size:.8rem}.brand svg{width:28px;height:28px}.mtools{gap:9px;font-size:.88rem}}
+/* Niedrige Fenster, etwa ein Handy im Querformat */
+@media screen and (max-height:480px){
+ :root{--head:65px}
+ .status{display:none}
+ header{border-bottom:1px solid var(--rule)}
+}
+@media screen and (max-height:480px) and (max-width:830px){:root{--head:55px}}
+@media print{:root{--head:0px}#quellen p,#quellen li{line-height:1.33}.notes summary small{display:none}.notes details>div{padding:0}}</style>
+</head><body id="oben" class="legal-page">
 <a class="skip" href="#impressum">Zum Inhalt</a>
 <header><div class="frame mast">
- <a class="return-home" href="./">Zur Lesefassung</a>
+ <a class="brand" href="./" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="51.5" y="19" width="4" height="11" rx="1.5" fill="#191e23"/><rect x="10.5" y="1" width="43" height="62" rx="9" fill="#191e23"/><rect x="14.5" y="5" width="35" height="54" rx="5.5" fill="#2f7fb8"/><rect x="26" y="8" width="12" height="3.6" rx="1.8" fill="#191e23"/><path fill="#fff" d="M39.6 46.7Q39.6 49.8 37.4 51.5Q35.3 53.2 31.2 53.2Q29.6 53.2 27.5 52.9Q25.5 52.5 24.5 52.1V46.3H25.9L26.8 49.3Q27.6 50.1 28.9 50.7Q30.2 51.2 31.4 51.2Q33.2 51.2 34.2 50.4Q35.1 49.5 35.1 48.2Q35.1 46.9 34.2 45.9Q33.3 44.8 31.5 43.8L29.3 42.7Q27 41.5 25.9 40.4Q24.7 39.4 24.1 38.1Q23.5 36.8 23.5 35.2Q23.5 32.9 24.8 31.4Q26.1 29.8 28.4 29.1Q26.3 28 25.3 26.5Q24.4 25 24.4 23Q24.4 20.1 26.5 18.4Q28.6 16.8 31.9 16.8Q34.2 16.8 38.1 17.4V22.7H36.6L35.9 20.3Q35.3 19.7 34.1 19.2Q32.9 18.8 31.9 18.8Q30.3 18.8 29.5 19.5Q28.8 20.1 28.8 21.3Q28.8 22.5 29.6 23.5Q30.5 24.4 32.5 25.3Q36 26.8 37.1 27.5Q38.2 28.2 38.9 29Q39.7 29.9 40.1 30.9Q40.5 31.9 40.5 33.3Q40.5 35.8 39.2 37.5Q37.8 39.2 35.4 40Q37.6 41.3 38.6 42.9Q39.6 44.6 39.6 46.7ZM36 34.9Q36 34 35.6 33.3Q35.1 32.5 34.3 31.9Q33.5 31.3 31.3 30.4Q29.9 30.6 28.9 31.5Q27.9 32.4 27.9 33.5Q27.9 34.4 28.3 35.2Q28.8 35.9 29.6 36.6Q30.5 37.3 32.6 38.4Q34.1 38.1 35.1 37.1Q36 36.1 36 34.9Z"/></svg><span>Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></span></a>
+ <nav class="tools" aria-label="Nachschlagen"><a class="return-home" href="./">Zur Lesefassung</a><a class="keep" href="./#suche">Suche</a><a href="./#glossar">Glossar</a><a href="./#quellen">Quellen</a></nav>
 </div></header>
 <main class="frame">
  <div class="intro">
-  <p class="legal-brand"><a href="./">Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></a></p>
   <p class="legal-byline byline">Ein quellenbasierter Überblick samt einer strukturierten Analyse <span>von Mag. John Haas,</span> Diplompsychologe <span>- unterstützt</span> von <span>ChatGPT Astra 6.3 Max</span></p>
   <nav class="legal-nav" aria-label="Rechtliche Hinweise"><a href="impressum.html" aria-current="page">Impressum &amp; Offenlegung</a>
 <a href="datenschutz.html">Datenschutz</a>
