@@ -17,6 +17,8 @@ def local_page(browser):
         url=route.request.url.split('#',1)[0]
         if url==PAGE or url in {PAGE+slug+'.html' for slug in LEGAL}:
             route.fulfill(path=ROOT/(url[len(PAGE):] or 'index.html'),content_type='text/html; charset=utf-8')
+        elif url==PAGE+'schriften/inter.woff2':
+            route.fulfill(path=ROOT/'schriften'/'inter.woff2',content_type='font/woff2')
         elif route.request.url == 'https://gc.zgo.at/count.js':
             route.fulfill(body='',content_type='application/javascript')
         else:

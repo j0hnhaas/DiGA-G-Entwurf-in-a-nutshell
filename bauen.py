@@ -32,7 +32,7 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
-STAND='<time datetime="2026-12-31">31.12.2026</time> (V6)'
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V7)'
 LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
 def brand(target):
     return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'
@@ -187,6 +187,7 @@ def write_page(body, description, slug=None):
 <meta name="author" content="John Haas, Diplompsychologe">
 <meta name="description" content="{h(description)}">
 <link rel="canonical" href="{url}">
+<link rel="preload" href="schriften/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="bilder/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="bilder/symbol-32.png">
 <link rel="apple-touch-icon" href="bilder/symbol-180.png">

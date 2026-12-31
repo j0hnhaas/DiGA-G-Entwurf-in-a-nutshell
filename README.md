@@ -43,11 +43,11 @@ python drucken.py
 python pruefen.py
 ```
 
-Die Umgebungsvariable `CHROMIUM` kann auf eine vorhandene Chromium-Datei zeigen. Für den zusätzlichen Abgleich der drei Belege aus dem Schreiben kann dessen lokaler PDF-Pfad als Argument an `pruefen.py` übergeben werden. Für ähnliche Seitenumbrüche empfehlen sich Arial und Times New Roman oder ihre metrischen Entsprechungen Liberation Sans und Liberation Serif. Das Skript berechnet das Inhaltsverzeichnis aus den PDF-Sprungzielen.
+Die Umgebungsvariable `CHROMIUM` kann auf eine vorhandene Chromium-Datei zeigen. Für den zusätzlichen Abgleich der drei Belege aus dem Schreiben kann dessen lokaler PDF-Pfad als Argument an `pruefen.py` übergeben werden. Das Skript berechnet das Inhaltsverzeichnis aus den PDF-Sprungzielen.
 
 Der gemeinsame Seitenkopf wird in `kopf.css` gestaltet. Das Logo liegt in `redaktion/logo.svg`. Nach einer Änderung am Logo erzeugt `python bilder.py` die Browser-Symbole und das Vorschaubild unter `bilder/` neu. Für eine neue Version genügt es, `STAND` in `bauen.py`, den Versionsverlauf in `infos.html` und den erwarteten Stand in `pruefen.py` anzupassen.
 
-Die Website verwendet lokale Systemschriften und eine Suche im Browser. Die Links zum Teilen kommen ohne Skripte der Netzwerke aus. Alle vier HTML-Seiten laden GoatCounter automatisch. Die Unterseiten sind über die Navigation und die Fußzeile erreichbar. Der bisherige Direktlink `#impressum` zeigt das Impressum weiterhin in der Lesefassung.
+Die Website verwendet die Schrift Inter aus dem Ordner `schriften/` ([SIL Open Font License](schriften/OFL.txt)) und eine Suche im Browser. Die Links zum Teilen kommen ohne Skripte der Netzwerke aus. Alle vier HTML-Seiten laden GoatCounter automatisch. Die Unterseiten sind über die Navigation und die Fußzeile erreichbar. Der bisherige Direktlink `#impressum` zeigt das Impressum weiterhin in der Lesefassung.
 
 [Impressum & Offenlegung](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/impressum.html) · [Datenschutz](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/datenschutz.html) · [Haftungsausschluss](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/haftungsausschluss.html) · [Änderungsverlauf](https://github.com/j0hnhaas/DiGA-G-Entwurf-in-a-nutshell/commits/main/)
 
