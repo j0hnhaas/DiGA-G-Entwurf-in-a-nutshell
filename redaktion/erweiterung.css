@@ -33,6 +33,10 @@ details[open] summary{color:var(--blue)}
 .chapter details .perma, .part .perma{display:inline-block;margin-top:12px;color:var(--blue);font-size:.9rem}
 .chapter .heading{align-items:baseline}
 blockquote{border-left:2px solid #9aafbd;margin:.95rem 0 .75rem;padding-left:1rem;color:#343e47;font:1.17rem/1.45 var(--serif)}
+.hinweis{background:#f4f7f9;border-left:3px solid var(--blue);padding:16px 20px;margin-top:22px;max-width:71ch}
+.chapter .hinweis p{font-size:1rem;line-height:1.55}
+.chapter .hinweis p+p{margin-top:10px}
+@media print{.hinweis{padding:2.5mm 4mm;margin-top:3mm;max-width:none;break-inside:avoid}.chapter .hinweis p{font-size:9.8pt;line-height:1.35}.chapter .hinweis p+p{margin-top:1.6mm}}
 .qa .cite{margin-top:12px;color:var(--blue);font-size:.965rem;line-height:1.5}
 .qa .cite .inline{text-decoration:none}
 .qa .cite .inline:hover{text-decoration:underline}

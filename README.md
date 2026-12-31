@@ -53,6 +53,6 @@ Die Website verwendet lokale Systemschriften und eine Suche im Browser. Die Link
 
 ## Redaktion
 
-(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT 6.3. Astra Max.
+(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT Astra 6.3 Max und Claude Opus 5.6.
 
 Für den Projektcode gilt die [MIT-Lizenz](LICENSE). Die amtlichen Originale und externe Quellen sind gesondert ausgewiesen.

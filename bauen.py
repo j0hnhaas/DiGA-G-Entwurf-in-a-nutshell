@@ -32,7 +32,7 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
-STAND='<time datetime="2026-12-31">31.12.2026</time> (V4)'
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V5)'
 LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
 def brand(target):
     return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'
@@ -62,7 +62,10 @@ def permalink(id):
     return f'<a class="perma" href="#{id}">Direktlink</a>'
 def faq():
     out=[heading('fragen','03','Fragen & Antworten'),
-         '<p>30 Fragen aus der Praxis. Jede Antwort enthält einen Auszug aus dem Entwurf oder den Materialien. Die hochgestellte Zahl führt zur Fundstelle.</p>',
+         '<p>30 Fragen aus der Praxis, beantwortet anhand des Gesetzentwurfs und der Begleitunterlagen. Zu jeder Antwort gehört ein Auszug aus den Originaldokumenten. Die hochgestellte Zahl führt zur Fundstelle.</p>',
+         '<div class="hinweis" role="note" aria-label="Hinweis zu den Antworten">'
+         '<p><b>So sind die Antworten entstanden:</b> Sie beruhen auf einer Analyse des Entwurfs, erstellt mit ChatGPT Astra 6.3 Max, geprüft und überarbeitet mit Claude Opus 5.6. Die redaktionelle Verantwortung trägt John G. Haas. KI-gestützte Texte können Fehler enthalten. Maßgeblich ist der Wortlaut der Originaldokumente.</p>'
+         '<p><b>Keine Rechtsauskunft:</b> Die Antworten dienen der allgemeinen Information und ersetzen keine rechtliche, medizinische oder psychologische Beratung. Sie beziehen sich auf einen Entwurf, der sich noch ändern kann. Mehr dazu im <a href="haftungsausschluss.html">Haftungsausschluss</a>.</p></div>',
          '<div class="expand-tools"><button data-toggle="fragen">Alle Antworten öffnen</button></div>']
     n=groups=0
     for line in rows('fragen.txt'):
@@ -141,16 +144,16 @@ TOC = [('entwurf','01  Der Gesetzentwurf'),('verfahren','02  Das Verfahren'),
        ('quellen','Quellen & Methodik'),('glossar','Glossar'),
        *LEGAL.items(),('fussnoten','Fußnoten')]
 STANDRECHT = {slug:'<time datetime="2026-12-30">30. Dezember 2026</time>' for slug in LEGAL}
-STANDRECHT['datenschutz'] = '<time datetime="2026-12-31">31. Dezember 2026</time>'
+STANDRECHT['datenschutz'] = STANDRECHT['impressum'] = '<time datetime="2026-12-31">31. Dezember 2026</time>'
 TITLE = 'Der DiGA-Gesetzentwurf in a nutshell'
-BYLINE = 'Ein quellenbasierter Überblick samt einer strukturierten Analyse von Mag. John Haas, Diplompsychologe - unterstützt von ChatGPT Astra 6.3 Max'
-CREDIT = '(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT 6.3. Astra Max.'
+BYLINE = 'Ein quellenbasierter Überblick samt einer strukturierten Analyse von Mag. John Haas, Diplompsychologe - unterstützt von ChatGPT Astra 6.3 Max und Claude Opus 5.6'
+CREDIT = '(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT Astra 6.3 Max und Claude Opus 5.6.'
 TRACKING = '''<script>window.goatcounter={path:location.pathname,title:document.title,referrer:"",no_events:true};</script>
 <script data-goatcounter="https://j0hnhaas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'''
 
 def byline():
     line=h(BYLINE)
-    for phrase in ('von Mag. John Haas,', '- unterstützt', 'ChatGPT Astra 6.3 Max'):
+    for phrase in ('von Mag. John Haas,', '- unterstützt', 'ChatGPT Astra 6.3 Max', 'Claude Opus 5.6'):
         line=line.replace(phrase, f'<span>{phrase}</span>')
     return line
 
