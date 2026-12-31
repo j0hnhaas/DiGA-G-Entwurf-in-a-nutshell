@@ -228,6 +228,7 @@ a.inline:focus-visible,.citation:target{background:var(--accent)}
 .kern{display:grid;grid-template-columns:176px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
 .chapter .kern h3{font-size:var(--b);font-weight:600;letter-spacing:0;line-height:1.6;color:var(--blue);margin:0}
 .kern strong{display:block;color:var(--ink);line-height:1.45;margin:.1em 0 4px}
+.kern .definition{font-weight:600;color:#8b1a1a}
 .kern .absatz{display:block;margin-top:.6em}
 .kern+.aside-text{border-top:1px solid var(--rule);padding-top:16px}
 .stell h3{margin:0 0 6px!important}
