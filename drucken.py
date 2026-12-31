@@ -3,11 +3,11 @@ from pathlib import Path
 import os
 import fitz
 from playwright.sync_api import sync_playwright
-from bauen import ROOT, PAGE, TOC, LEGAL
+from bauen import ROOT, PAGE, TOC, LEGAL, AUTHOR_URL
 
 PDF = ROOT / 'DiGA-G-Lesefassung.pdf'
 FOOTER = """<div style="width:100%;margin:0 18mm 5mm;font:9pt Arial,sans-serif;color:#465564;display:flex;justify-content:space-between;border-top:1px solid #ccd3d8;padding-top:2mm">
-<div>John Haas &nbsp; · &nbsp; Der DiGA-Gesetzentwurf in a nutshell</div>
+<div>John Haas [↗] &nbsp; · &nbsp; Der DiGA-Gesetzentwurf in a nutshell</div>
 <div><span class="pageNumber"></span> / <span class="totalPages"></span></div></div>"""
 
 def local_page(browser):
@@ -74,6 +74,11 @@ def drucken():
                         pos=next(i for i,entry in enumerate(toc) if entry[2]>=num)
                         toc.insert(pos,[2,title,num])
                 doc.set_toc(toc)
+            # Chromium übernimmt in Fußzeilen keine Links.
+            for p in doc:
+                spot=p.search_for('John Haas',clip=fitz.Rect(0,p.rect.height-60,p.rect.width/2,p.rect.height))
+                assert len(spot)==1,('Fußzeile',p.number+1)
+                p.insert_link({'kind':fitz.LINK_URI,'from':spot[0]+(0,0,14,0),'uri':AUTHOR_URL})
             doc.set_metadata({**doc.metadata, 'author':'John Haas, Diplompsychologe', 'subject':'Lesefassung zum Begutachtungsentwurf vom 23. Dezember 2026'})
             doc.save(PDF, garbage=3,deflate=True)
         browser.close()

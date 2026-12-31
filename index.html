@@ -584,6 +584,8 @@ aside .support-links{display:none}
 #panel .hit{margin:-6px 0 12px;font-size:var(--s);line-height:1.45;color:var(--muted)}
 mark{background:#dcebf5;color:var(--ink);padding:0 1px}
 button.perma{margin-left:18px}
+.autor{color:inherit;text-underline-offset:.2em}
+.autor::after{content:"\00a0[\2197\FE0E]";font-size:.82em;font-weight:400;display:inline-block;text-decoration:none}
 @media screen{
  .standfirst{color:var(--muted);line-height:1.5}
  sup{font-size:.75rem}
@@ -629,7 +631,7 @@ button.perma{margin-left:18px}
  header{border-bottom:1px solid var(--rule)}
 }
 @media screen and (max-height:480px) and (max-width:830px){:root{--head:55px}}
-@media print{:root{--head:0px}.intro{padding-top:0}.tocprint{margin-top:14mm}.tocprint a{padding:2mm 0}#kurz{break-before:page;padding-top:0;margin-top:0}h1 em{font-style:normal}#fragen .expand-tools+.group{break-inside:auto}#fragen .hinweis{padding:2mm 4mm;margin-top:2mm}#fragen .hinweis p{font-size:9pt;line-height:1.3}#fragen .expand-tools+.group .qa summary{padding:2mm 0 1mm}#fragen .expand-tools+.group .qa>div{padding-bottom:2mm}#fragen .expand-tools+.group blockquote{margin:1.2mm 0}#rechtsrahmen :is(th,td){padding-right:3.5mm}#quellen p,#quellen li{line-height:1.28}#quellen p{margin:.3rem 0}.notes summary small{display:none}.notes details>div{padding:0}}
+@media print{:root{--head:0px}.intro{padding-top:0}.tocprint{margin-top:14mm}.tocprint a{padding:2mm 0}#kurz{break-before:page;padding-top:0;margin-top:0}h1 em{font-style:normal}#fragen .expand-tools+.group{break-inside:auto}#fragen .hinweis{padding:2mm 4mm;margin-top:2mm}#fragen .hinweis p{font-size:9pt;line-height:1.3}#fragen .expand-tools+.group .qa summary{padding:2mm 0 1mm}#fragen .expand-tools+.group .qa>div{padding-bottom:2mm}#fragen .expand-tools+.group blockquote{margin:1.2mm 0}#rechtsrahmen :is(th,td){padding-right:3.5mm}#quellen p,#quellen li{line-height:1.28}#quellen p{margin:.3rem 0}#quellen h3:last-of-type~p{font-size:8.8pt;line-height:1.25;margin:.15rem 0}.notes summary small{display:none}.notes details>div{padding:0}}
 /* Abschnittsliste der Unterseiten im selben Stil wie das Inhaltsverzeichnis */
 @media screen and (min-width:831px){.legal-layout aside a{border-bottom:0;border-left:2px solid var(--rule);padding:9px 0 9px 14px;line-height:1.35}}</style>
 <noscript><style>.tools,.mtools,.filters,.expand-tools{display:none}@media(max-width:830px){aside{display:block;position:static;max-height:none;margin-bottom:32px}}</style></noscript></head><body id="oben">
@@ -644,7 +646,7 @@ button.perma{margin-left:18px}
   <div class="facts">
    <span class="draft"><b>Entwurf</b> <time datetime="2026-12-23">23.12.2026</time></span>
    <span class="rest"><b>Begutachtung bis</b> <time datetime="2027-01-18">18.01.2027</time><span id="rest" hidden> · <a href="#stellungnahme"><strong></strong></a></span></span>
-   <span class="state"><b>Analysestand</b> <time datetime="2026-12-31">31.12.2026</time> (V10)</span>
+   <span class="state"><b>Analysestand</b> <time datetime="2026-12-31">31.12.2026</time> (V11)</span>
    <a href="https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&amp;Dokumentnummer=BEGUT_745C5BBD_3467_479A_B9EB_6A4957312A52" target="_blank" rel="noopener noreferrer"><span class="ris">Original im </span>RIS</a>
   </div>
   <button class="where" aria-expanded="false" aria-controls="mobile"><span></span><span>Kapitel</span></button>
@@ -654,11 +656,11 @@ button.perma{margin-left:18px}
 <main class="frame">
  <div class="intro">
   <h1>Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></h1>
-  <p class="standfirst byline">Ein quellenbasierter Überblick samt einer strukturierten Analyse <span>von Mag. John Haas,</span> Diplompsychologe <span>- unterstützt</span> von <span>ChatGPT Astra 6.3 Max</span> und <span>Claude Opus 5.6</span></p>
+  <p class="standfirst byline">Ein quellenbasierter Überblick samt einer strukturierten Analyse <span>von <a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">Mag. John Haas</a>,</span> Diplompsychologe <span>- unterstützt</span> von <span>ChatGPT Astra 6.3 Max</span> und <span>Claude Opus 5.6</span></p>
   <div class="metadata only-print">
    <span><b>Begutachtungsentwurf:</b> <time datetime="2026-12-23">23.12.2026</time></span>
    <span><b>Ende der Begutachtungsfrist:</b> <time datetime="2027-01-18">18.01.2027</time></span>
-   <span><b>Analysestand:</b> <span><time datetime="2026-12-31">31.12.2026</time> (V10)</span></span>
+   <span><b>Analysestand:</b> <span><time datetime="2026-12-31">31.12.2026</time> (V11)</span></span>
    <a href="https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&amp;Dokumentnummer=BEGUT_745C5BBD_3467_479A_B9EB_6A4957312A52" target="_blank" rel="noopener noreferrer">Original im RIS</a>
   </div>
  </div>
@@ -807,7 +809,7 @@ button.perma{margin-left:18px}
 <p class="aside-text">Die Grafik zeigt den Weg bis zur neuen Gewährung einer DiGA durch die Krankenversicherung. Für eine bereits vor Inkrafttreten gewährte Anwendung gilt beim selben Versicherungsfall die <a href="#kasse">Übergangsregel</a>. Die Kontrollpflichten für registrierte Produkte bestehen unabhängig von einzelnen Entscheidungen der Krankenversicherungsträger.</p>
 </section><section class="chapter" id="fragen"><div class="heading"><h2><span>03</span>Fragen &amp; Antworten</h2></div>
 <p>30 Fragen aus der Praxis, beantwortet anhand des Gesetzentwurfs und der Begleitunterlagen. Zu jeder Antwort gehört ein Auszug aus den Originaldokumenten. Die hochgestellte Zahl führt zur Fundstelle.</p>
-<div class="hinweis" role="note" aria-label="Hinweis zu den Antworten"><p><b>So sind die Antworten entstanden:</b> Sie beruhen auf einer Analyse des Entwurfs, erstellt mit ChatGPT Astra 6.3 Max, geprüft und überarbeitet mit Claude Opus 5.6. Die redaktionelle Verantwortung trägt John G. Haas. KI-gestützte Texte können Fehler enthalten. Maßgeblich ist der Wortlaut der Originaldokumente.</p><p><b>Keine Rechtsauskunft:</b> Die Antworten dienen der allgemeinen Information und ersetzen keine rechtliche, medizinische oder psychologische Beratung. Sie beziehen sich auf einen Entwurf, der sich noch ändern kann. Mehr dazu im <a href="haftungsausschluss.html">Haftungsausschluss</a>.</p></div>
+<div class="hinweis" role="note" aria-label="Hinweis zu den Antworten"><p><b>So sind die Antworten entstanden:</b> Sie beruhen auf einer Analyse des Entwurfs, erstellt mit ChatGPT Astra 6.3 Max, geprüft und überarbeitet mit Claude Opus 5.6. Die redaktionelle Verantwortung trägt <a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John G. Haas</a>. KI-gestützte Texte können Fehler enthalten. Maßgeblich ist der Wortlaut der Originaldokumente.</p><p><b>Keine Rechtsauskunft:</b> Die Antworten dienen der allgemeinen Information und ersetzen keine rechtliche, medizinische oder psychologische Beratung. Sie beziehen sich auf einen Entwurf, der sich noch ändern kann. Mehr dazu im <a href="haftungsausschluss.html">Haftungsausschluss</a>.</p></div>
 <div class="expand-tools"><button data-toggle="fragen">Alle Antworten öffnen</button></div>
 <div class="group" id="fragen-thema-1"><h3>Patient:innen und Angehörige</h3>
 <details id="frage-app" class="qa"><summary>Ist jede Gesundheits-App eine digitale Gesundheitsanwendung (DiGA)?</summary><div><p>Nein. Der Entwurf erfasst bestimmte CE-gekennzeichnete Medizinprodukte. Entscheidend ist, dass der medizinische Nutzen aus der Software selbst entsteht. Zusätzlich gelten die Vorgaben zur Nutzungsform und zum Nutzerkreis.</p><blockquote>„deren Hauptfunktion, nämlich die Herstellung des medizinischen Nutzens, durch die Software selbst erbracht wird“</blockquote><div class="cite"><span class="citation" id="beleg-67-1"><a href="#fn-67" class="inline" data-note="67">§ 2 Abs. 1</a><sup><a href="#fn-67" data-note="67" aria-label="Fußnote 67">67</a></sup></span></div><a class="perma" href="#frage-app">Direktlink</a></div></details>
@@ -914,6 +916,7 @@ button.perma{margin-left:18px}
 <p>Die hochgestellten Ziffern öffnen den Wortlaut und die Fundstelle. Die Seitenangabe bezieht sich auf das jeweilige PDF. Für stabile Seitenverweise liegen vier unveränderte Dokumentkopien bei dieser Lesefassung. Das Begleitschreiben wird über das RIS verlinkt. Manche PDF-Programme öffnen trotz Seitenangabe die erste Seite.</p>
 <p>Externe RIS-Links zu geltenden Vorschriften können neuere Fassungen zeigen. EU-Rechtsakte sind mit ihren amtlichen Nummern verlinkt. Für eine Anwendung im Einzelfall zählt die jeweils maßgebliche Fassung einschließlich späterer Änderungen.</p>
 <h3>Versionsverlauf</h3>
+<p>31. Dezember 2026 · V11. Name des Herausgebers überall mit mindster.at verlinkt.</p>
 <p>31. Dezember 2026 · V10. Klickbares Diagramm der Rechtsbezüge als Kapitel 04 ergänzt, Rechtsrahmen ist nun Kapitel 05.</p>
 <p>31. Dezember 2026 · V9. Definition der DiGA an den Anfang gestellt, Einstiege auf der ganzen Website ohne Vorwissen verständlich gemacht.</p>
 <p>31. Dezember 2026 · V8. Überblick auf sechs Punkte erweitert, mit Zitaten aus den Begleitdokumenten. Einzelne Formulierungen auf der ganzen Website sachlicher gefasst. Aussagen zu Psyche, Gesundheit und Personengruppen näher am Wortlaut der Quellen.</p>
@@ -930,15 +933,15 @@ button.perma{margin-left:18px}
 <h2 class="legal-title">Impressum &amp; Offenlegung</h2>
 <p class="lead"><em>Der DiGA-Gesetzentwurf in a nutshell</em> ist eine unabhängige, nicht kommerzielle Fachpublikation aus Österreich.</p>
 <h3 id="redaktion" class="legal-heading">Medieninhaber, Herausgeber und Redaktion</h3>
-<address><strong>John G. Haas</strong> · Diplompsychologe<br>Kirchenplatz 9<br>3390 Melk, Österreich<br><a href="mailto:johnny.haas@gmail.com" target="_blank" rel="noopener noreferrer">johnny.haas@gmail.com</a></address>
+<address><strong><a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John G. Haas</a></strong> · Diplompsychologe<br>Kirchenplatz 9<br>3390 Melk, Österreich<br><a href="mailto:johnny.haas@gmail.com" target="_blank" rel="noopener noreferrer">johnny.haas@gmail.com</a></address>
 <h3 id="eigentum" class="legal-heading">Eigentumsverhältnisse und Zweck</h3>
-<p>John G. Haas betreibt die Website als Privatperson ohne geschäftlichen Zweck. Er ist alleiniger Medieninhaber und entscheidet über die Auswahl und Darstellung der Inhalte.</p>
-<p>Es bestehen keine Beteiligungen Dritter, auch keine stillen Beteiligungen oder Treuhandverhältnisse. John G. Haas betreibt kein weiteres Medienunternehmen und keinen weiteren Mediendienst.</p>
+<p><a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John G. Haas</a> betreibt die Website als Privatperson ohne geschäftlichen Zweck. Er ist alleiniger Medieninhaber und entscheidet über die Auswahl und Darstellung der Inhalte.</p>
+<p>Es bestehen keine Beteiligungen Dritter, auch keine stillen Beteiligungen oder Treuhandverhältnisse. <a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John G. Haas</a> betreibt kein weiteres Medienunternehmen und keinen weiteren Mediendienst.</p>
 <h3 id="blattlinie" class="legal-heading">Grundlegende Richtung des Mediums</h3>
 <p>Die Website erklärt den österreichischen Gesetzentwurf zu digitalen Gesundheitsanwendungen. Sie zeigt, wie Anwendungen bewertet und ins Register aufgenommen werden sollen und unter welchen Voraussetzungen die Krankenversicherung Leistungen übernehmen soll. Sie ordnet die Regelungen rechtlich ein und verlinkt die Originalquellen.</p>
 <p>Die Publikation soll eine informierte öffentliche Diskussion ermöglichen. Sie gibt die persönliche Einschätzung des Herausgebers wieder. Er spricht hier weder für eine Behörde noch für einen Berufsverband oder einen Sozialversicherungsträger.</p>
 <h3 id="mitwirkung" class="legal-heading">Mitwirkung von KI</h3>
-<p>Teile der Texte wurden mit ChatGPT Astra 6.3 Max erstellt und mit Claude Opus 5.6 geprüft und überarbeitet. John G. Haas trägt die redaktionelle Verantwortung.</p>
+<p>Teile der Texte wurden mit ChatGPT Astra 6.3 Max erstellt und mit Claude Opus 5.6 geprüft und überarbeitet. <a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John G. Haas</a> trägt die redaktionelle Verantwortung.</p>
 <h3 id="korrekturen" class="legal-heading">Hinweise und Korrekturen</h3>
 <p>Bitte nennen Sie die betroffene Textstelle und möglichst die zugehörige Quelle. Senden Sie keine Gesundheitsdaten oder Angaben zu konkreten Behandlungsfällen.</p>
 <p class="note">Offenlegung nach <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10000719&amp;Paragraf=25" target="_blank" rel="noopener noreferrer">§ 25 Mediengesetz</a> · <a href="https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&amp;Dokumentnummer=BEGUT_745C5BBD_3467_479A_B9EB_6A4957312A52" target="_blank" rel="noopener noreferrer">Begutachtungsunterlagen im RIS</a></p>
@@ -947,7 +950,7 @@ button.perma{margin-left:18px}
 <h2 class="legal-title">Datenschutz</h2>
 <p class="lead">Sie können die Lesefassung ohne Anmeldung lesen. Beim Öffnen der Website wird automatisch eine Zugriffsstatistik geladen. Ihre Suchbegriffe bleiben im Browser.</p>
 <h3 id="verantwortlicher" class="legal-heading">Wer ist verantwortlich?</h3>
-<p><strong>John G. Haas</strong>, Kirchenplatz 9, 3390 Melk, Österreich<br>Für Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie mich unter <a href="mailto:johnny.haas@gmail.com" target="_blank" rel="noopener noreferrer">johnny.haas@gmail.com</a>.</p>
+<p><strong><a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John G. Haas</a></strong>, Kirchenplatz 9, 3390 Melk, Österreich<br>Für Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie mich unter <a href="mailto:johnny.haas@gmail.com" target="_blank" rel="noopener noreferrer">johnny.haas@gmail.com</a>.</p>
 <h3 id="hosting" class="legal-heading">Bereitstellung über GitHub Pages</h3>
 <p>GitHub Pages stellt die Website und die hier abgelegten PDF-Dateien bereit. Bei jedem Abruf erhält GitHub Verbindungsdaten wie die IP-Adresse, den Zeitpunkt, die angeforderte Adresse und Angaben zu Browser und Betriebssystem. Auch ohne GitHub-Konto wird Ihre IP-Adresse zur Absicherung des Dienstes protokolliert.</p>
 <p>Die Verbindung ist erforderlich, damit der Server die angeforderte Seite oder Datei ausliefern kann. Mein berechtigtes Interesse liegt darin, die Publikation zuverlässig bereitzustellen und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
@@ -956,7 +959,7 @@ button.perma{margin-left:18px}
 <h3 id="suche-und-quellen" class="legal-heading">Suche, Fragen und Quellenlinks</h3>
 <p>Die Suche und das Öffnen einzelner Fragen funktionieren direkt in Ihrem Browser. Eine Suche, das Aufklappen einer Frage oder ein Klick auf eine Fußnote lösen keine eigene Zählanfrage aus. Externe Schriftarten und soziale Netzwerke sind nicht eingebettet.</p>
 <p>Unter „Teilen“ stehen einfache Links zu LinkedIn, WhatsApp und Facebook. Erst wenn Sie einen davon anklicken, öffnet Ihr Browser den Dienst. Dieser erhält dabei Ihre Verbindungsdaten und die Adresse der geteilten Seite. „Link kopieren“ nutzt nur die Zwischenablage Ihres Geräts, „E-Mail“ öffnet Ihr E-Mail-Programm.</p>
-<p>Wenn Sie einen externen Quellenlink öffnen, erhält die Zielseite die für den Aufruf erforderlichen Verbindungsdaten. Dort gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
+<p>Wenn Sie einen externen Link öffnen, etwa zu einer Quelle oder zu mindster.at, erhält die Zielseite die für den Aufruf erforderlichen Verbindungsdaten. Dort gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
 <p>Beiträge im öffentlichen GitHub-Projekt können von anderen gelesen und weiterverbreitet werden. Bitte nutzen Sie für persönliche Anliegen die oben genannte E-Mail-Adresse.</p>
 <section class="legal-part" id="statistik">
 <h3 class="legal-subtitle">Automatische Zugriffsstatistik</h3>
@@ -1131,7 +1134,7 @@ button.perma{margin-left:18px}
 <li id="fn-124"><div class="sources"><div class="proof"><a class="" href="https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&amp;Dokumentnummer=BEGUT_745C5BBD_3467_479A_B9EB_6A4957312A52" target="_blank" rel="noopener noreferrer">Begleitschreiben im RIS, S. 2</a> · Konsultationsmechanismus<span class="quote">„Art. 1 Abs. 1 und 4 der Vereinbarung“</span></div></div><div class="normlinks"><a class="" href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Artikel=1&amp;Gesetzesnummer=10001558" target="_blank" rel="noopener noreferrer">Art. 1 · Konsultation</a></div><span class="back">Zurück zu <a href="#beleg-124-1">Textstelle</a></span></li>
 <li id="fn-125"><div class="sources"><div class="proof"><a class="" href="quellen/folgenabschaetzung.pdf#page=4" target="_blank" rel="noopener noreferrer">Vorblatt und WFA, S. 4</a> · Interne Evaluierung und Ziel 1, Indikator 1<span class="quote">„Anzahl durchgeführter Bewertungsverfahren pro Jahr Ausgangszustand 2026: 0 Anzahl Zielzustand 2032: 24 Anzahl“</span></div><div class="proof"><a class="" href="quellen/folgenabschaetzung.pdf#page=5" target="_blank" rel="noopener noreferrer">Vorblatt und WFA, S. 5</a> · Ziel 2, Indikator 1<span class="quote">„Anzahl veröffentlichter DiGA im DiGA-Register Ausgangszustand 2026: 0 Anzahl Zielzustand 2032: 50 Anzahl“</span></div></div><span class="back">Zurück zu <a href="#beleg-125-1">Textstelle</a></span></li>
 </ol></div></details></section></article></div></main>
-<footer class="frame"><div class="end"><span>(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT Astra 6.3 Max und Claude Opus 5.6.</span>
+<footer class="frame"><div class="end"><span>(c) <a class="autor" href="https://www.mindster.at/" target="_blank" rel="noopener noreferrer" title="mindster.at, öffnet in einem neuen Tab">John Haas</a>, Diplompsychologe unter Inanspruchnahme von ChatGPT Astra 6.3 Max und Claude Opus 5.6.</span>
 <nav aria-label="Fußbereich"><a href="impressum.html">Impressum &amp; Offenlegung</a>
 <a href="datenschutz.html">Datenschutz</a>
 <a href="haftungsausschluss.html">Haftungsausschluss</a>

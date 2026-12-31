@@ -54,6 +54,6 @@ Die Website verwendet die Schrift Inter aus dem Ordner `schriften/` ([SIL Open F
 
 ## Redaktion
 
-(c) John Haas, Diplompsychologe unter Inanspruchnahme von ChatGPT Astra 6.3 Max und Claude Opus 5.6.
+(c) [John Haas [↗]](https://www.mindster.at/), Diplompsychologe unter Inanspruchnahme von ChatGPT Astra 6.3 Max und Claude Opus 5.6.
 
 Für den Projektcode gilt die [MIT-Lizenz](LICENSE). Die amtlichen Originale und externe Quellen sind gesondert ausgewiesen.
