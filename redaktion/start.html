@@ -1,18 +1,30 @@
 
 <a class="skip" href="#kurz">Zum Inhalt</a>
 <header><div class="frame mast">
- <nav class="tools" aria-label="Nachschlagen"><button data-dialog="Suche">Suche</button><button data-dialog="Glossar">Glossar</button><button data-dialog="Quellen &amp; Methodik">Quellen &amp; Methodik</button></nav>
- <button class="menubtn" aria-expanded="false" aria-controls="mobile">Inhalt</button>
- </div><nav class="mobile-nav" id="mobile" hidden aria-label="Inhalt und Werkzeuge"></nav>
+ @LOGO
+ <nav class="tools" aria-label="Nachschlagen und teilen"><button data-dialog="Suche">Suche</button><button data-dialog="Glossar">Glossar</button><button data-dialog="Quellen &amp; Methodik">Quellen</button><button data-dialog="Teilen" aria-expanded="false" aria-controls="teilen">Teilen</button></nav>
+ <div class="pop" id="teilen" hidden></div>
+ <div class="mtools"><button class="msearch" data-dialog="Suche">Suche</button><button class="menubtn" aria-expanded="false" aria-controls="mobile">Menü</button></div>
+ </div>
+ <div class="status"><div class="frame">
+  <div class="facts">
+   <span class="draft"><b>Entwurf</b> <time datetime="2026-12-23">23.12.2026</time></span>
+   <span class="rest"><b>Begutachtung bis</b> <time datetime="2027-01-18">18.01.2027</time><span id="rest" hidden> · <a href="#stellungnahme"><strong></strong></a></span></span>
+   <span class="state"><b>Analysestand</b> @STAND</span>
+   <a href="@RIS" target="_blank" rel="noopener noreferrer"><span class="ris">Original im </span>RIS</a>
+  </div>
+  <button class="where" aria-expanded="false" aria-controls="mobile"><span></span><span>Kapitel</span></button>
+ </div></div>
+ <nav class="mobile-nav" id="mobile" hidden aria-label="Inhalt und Werkzeuge"></nav>
 </header>
 <main class="frame">
  <div class="intro">
   <h1>Der <strong>DiGA-Gesetzentwurf</strong> <em lang="en">in a nutshell</em></h1>
   <p class="standfirst byline">@BYLINE</p>
-  <div class="metadata">
+  <div class="metadata only-print">
    <span><b>Begutachtungsentwurf:</b> <time datetime="2026-12-23">23.12.2026</time></span>
    <span><b>Ende der Begutachtungsfrist:</b> <time datetime="2027-01-18">18.01.2027</time></span>
-   <span><b>Analysestand:</b> <span><time datetime="2026-12-31">31.12.2026</time> (V3)</span></span>
+   <span><b>Analysestand:</b> <span>@STAND</span></span>
    <a href="https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&amp;Dokumentnummer=BEGUT_745C5BBD_3467_479A_B9EB_6A4957312A52" target="_blank" rel="noopener noreferrer">Original im RIS</a>
   </div>
  </div>

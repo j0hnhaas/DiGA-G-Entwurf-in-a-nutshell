@@ -1,0 +1,87 @@
+/* Fixer Seitenkopf mit Logo, Werkzeugen und Eckdaten. Gilt für alle vier Seiten. */
+:root{--head:101px;scroll-padding-top:calc(var(--head) + 24px)}
+.mast{justify-content:space-between;gap:20px;min-height:64px;border:0;position:relative}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 1.55rem/1.1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.brand:hover{color:var(--ink);text-decoration:none}
+.brand:hover strong{color:var(--blue)}
+.brand svg{width:42px;height:42px;flex:none}
+.mtools,.msearch{display:none}
+.tools [aria-expanded=true]{color:var(--blue)}
+.status{border-block:1px solid var(--rule);font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts{display:flex;align-items:center;gap:6px 28px;min-height:35px;white-space:nowrap}
+.facts b{color:var(--body);font-weight:600}
+.facts strong{color:var(--blue)}
+.facts a:last-child{margin-left:auto}
+.facts .rest a{text-decoration:none}
+.facts .rest a:hover{text-decoration:underline}
+.where{display:none}
+.legal-page{--head:65px}
+.legal-page header{border-bottom:1px solid var(--rule)}
+.intro{padding-top:26px}
+.standfirst{font-size:clamp(1.12rem,1.5vw,1.25rem)}
+.pop{position:absolute;right:0;top:calc(100% - 8px);width:250px;background:#fff;border:1px solid var(--rule);box-shadow:0 8px 24px rgba(16,25,36,.14);padding:6px 20px;z-index:6}
+.share{list-style:none;margin:0;padding:0}
+.share li{border-bottom:1px solid var(--faint)}
+.share li:last-child{border:0}
+.share a,.share button,#panel .share a,#panel .share button{display:block;width:100%;text-align:left;padding:11px 0;color:var(--body);text-decoration:none;font-size:1rem}
+.share a:hover,.share button:hover,#panel .share a:hover,#panel .share button:hover{color:var(--blue);text-decoration:underline}
+.share input{width:100%;padding:8px;margin:6px 0;border:1px solid var(--muted);font-size:.9rem}
+/* Unterpunkte im Inhaltsverzeichnis */
+.sub{padding:5px 0 9px;border-bottom:1px solid var(--faint)}
+.contents .sub a{display:block;min-height:0;border:0;padding:6px 0 6px 33px;font-size:.93rem;line-height:1.3}
+#kurz-unterpunkte a{padding-left:0}
+/* Eingeklappte Fußnoten */
+.notes details,.notes details:first-child{border:0}
+.notes summary{padding:0}
+.notes summary h2{margin:0}
+.notes summary small{margin-left:auto;font-weight:400;font-size:.94rem;color:var(--muted)}
+.notes details>div{padding:12px 0 0}
+/* Suchtreffer */
+#panel .hit{margin:-6px 0 12px;font-size:.96rem;line-height:1.45;color:var(--muted)}
+mark{background:#dcebf5;color:var(--ink);padding:0 1px}
+button.perma{margin-left:18px}
+@media screen{
+ .intro h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+}
+@media screen and (max-width:999px){.facts{gap:6px 20px}.facts .draft{display:none}}
+@media screen and (max-width:830px){
+ :root{--head:95px}
+ .mast{min-height:54px;gap:12px}
+ .brand{font-size:1.08rem;gap:8px}
+ .brand svg{width:36px;height:36px}
+ .brand em{display:block}
+ .mtools{display:flex;gap:16px;align-items:center}
+ .msearch{display:block;color:var(--blue);padding:10px 0}
+ .menubtn[aria-expanded=true]{order:2}
+ .mtools:has([aria-expanded=true]) .msearch{display:none}
+ .facts{min-height:39px;justify-content:space-between}
+ .facts .state,.ris{display:none}
+ .lesen .facts{display:none}
+ .lesen .where{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:39px;color:var(--body);text-align:left}
+ .where span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .where span:last-child{color:var(--blue);flex:none}
+ .legal-page{--head:55px}
+ .legal-page .tools{display:flex}
+ .legal-page .tools a:not(.keep){display:none}
+ .mobile-nav .share{display:none}
+ .chapter p,.chapter li,.notes li,.legal p,.legal li,#panel dd,.end span,td,blockquote{hyphens:manual}
+ @supports (hyphenate-limit-chars:14 5 5){
+  .chapter p,.chapter li,.notes li,.legal p,.legal li,#panel dd,.end span,td,blockquote{hyphens:auto;hyphenate-limit-chars:14 5 5}
+ }
+}
+@media screen and (max-width:380px){
+ .brand{font-size:.9rem;gap:6px}
+ .brand svg{width:30px;height:30px}
+ .mtools{gap:11px;font-size:.92rem}.menubtn{font-size:inherit}
+ .status{font-size:.83rem}
+ .facts>a{display:none}
+}
+@media screen and (max-width:350px){.mast{gap:8px}.brand{font-size:.8rem}.brand svg{width:28px;height:28px}.mtools{gap:9px;font-size:.88rem}}
+/* Niedrige Fenster, etwa ein Handy im Querformat */
+@media screen and (max-height:480px){
+ :root{--head:65px}
+ .status{display:none}
+ header{border-bottom:1px solid var(--rule)}
+}
+@media screen and (max-height:480px) and (max-width:830px){:root{--head:55px}}
+@media print{:root{--head:0px}#quellen p,#quellen li{line-height:1.33}.notes summary small{display:none}.notes details>div{padding:0}}
