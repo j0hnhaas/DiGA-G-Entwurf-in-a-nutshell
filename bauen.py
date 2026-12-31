@@ -32,7 +32,7 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
-STAND='<time datetime="2026-12-31">31.12.2026</time> (V7)'
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V8)'
 LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
 def brand(target):
     return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'

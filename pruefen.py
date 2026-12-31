@@ -29,12 +29,12 @@ def originalstellen(schreiben):
 
 def audit(page):
     labels=['Begutachtungsentwurf:', 'Ende der Begutachtungsfrist:', 'Analysestand:']
-    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V7)']
+    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V8)']
     assert page.locator('.metadata b').all_text_contents()==labels
     assert page.locator('.metadata > span').all_text_contents()==[k+' '+v for k,v in zip(labels,dates)]
     assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen','Teilen']
     assert page.locator('header .brand').get_attribute('href')=='#oben'
-    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V7)'
+    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V8)'
     assert (ROOT/'bilder'/'vorschau.png').exists() and page.locator('meta[property="og:image"]').get_attribute('content')==PAGE+'bilder/vorschau.png'
     assert page.locator('header .nameplate,.intro .category,.intro .ki-hinweis').count()==0
     assert page.locator('.intro .standfirst').text_content()==BYLINE
@@ -45,6 +45,7 @@ def audit(page):
       return Array.from(document.querySelectorAll('a[href^="#"]')).map(a=>a.hash).filter(h=>!ids.includes(h.slice(1)));
     }""")
     assert not problems, problems
+    assert page.locator('#kurz .kern').count()==6 and page.locator('#kurz .kern strong').count()==6
     assert page.locator('.qa').count()==30 and page.locator('.law').count()==33
     assert page.locator('#fragen .hinweis a[href="haftungsausschluss.html"]').count()==1 and 'Claude Opus 5.6' in page.locator('#fragen .hinweis').text_content()
     assert page.locator('.qa blockquote').count()==30 and page.locator('.route details').count()==7
