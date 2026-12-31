@@ -207,7 +207,7 @@
       const words = query.split(' ');
       const hits = articles.filter(a => words.every(w => a.content.includes(w)))
         .sort((a,b) => words.every(w => b.name.includes(w)) - words.every(w => a.name.includes(w)));
-      info.textContent = hits.length === 0 ? 'Keine Treffer. Versuche einen kürzeren Suchbegriff.' : hits.length + ' Treffer';
+      info.textContent = hits.length === 0 ? 'Keine Treffer. Bitte versuchen Sie einen kürzeren Suchbegriff.' : hits.length + ' Treffer';
       for (const hit of hits) {
         const li = make('li');
         const link = makeLink(hit.id,hit.label);
