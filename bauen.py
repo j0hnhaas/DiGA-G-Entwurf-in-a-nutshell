@@ -81,8 +81,13 @@ def lawname(value):
 def laws():
     labels=['Alle','Änderung','Direkt','Mittelbar','Ergänzend','Ausgestaltung']
     out=[heading('rechtsrahmen','04','Der Rechtsrahmen'),
-         '<p>Welche Vorschriften würde das Paket ändern und welche setzt es voraus? Die fünf Kategorien beschreiben die Verbindung zum Entwurf. Die Übersicht enthält auch technische Standards, strategische Ziele und künftige Regelungen.</p>',
-         '<p class="aside-text"><b>Direkt</b> bedeutet ausdrücklich im Gesetzestext genannt. <b>Mittelbar</b> führt über Materialien oder weitere Bestimmungen. <b>Ergänzend</b> kennzeichnet fachlichen Kontext. <b>Ausgestaltung</b> umfasst nachfolgende Detailregelungen.</p>',
+         '<p>Welche Vorschriften würde das Paket ändern, und welche sind für sein Verständnis wichtig? Die fünf Kategorien zeigen, wie eine Vorschrift oder Quelle mit dem Entwurf zusammenhängt. Die Übersicht enthält auch technische Standards, strategische Ziele und künftige Regelungen.</p>',
+         '<ul class="aside-text">'
+         '<li><b>Änderung:</b> Das Paket würde dieses Gesetz ändern.</li>'
+         '<li><b>Direkt:</b> Der Gesetzestext des Entwurfs nennt die Vorschrift ausdrücklich.</li>'
+         '<li><b>Mittelbar:</b> Der Gesetzestext nennt sie nicht. Der Bezug ergibt sich aus den Begleitunterlagen oder aus anderen Vorschriften.</li>'
+         '<li><b>Ergänzend:</b> Der Entwurf stellt keinen ausdrücklichen Bezug her. Die Vorschrift hilft bei der fachlichen Einordnung.</li>'
+         '<li><b>Ausgestaltung:</b> Verordnungen und Satzungen, die Einzelheiten später regeln sollen.</li></ul>',
          '<div class="filters" role="group" aria-label="Nach Art des Bezugs filtern">'+
          ''.join(f'<button data-kind="{l}" aria-pressed="{str(i==0).lower()}">{l}</button>' for i,l in enumerate(labels))+
          '</div><p role="status" id="treffer" class="aside-text">33 Bezüge</p>']
