@@ -32,7 +32,7 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
-STAND='<time datetime="2026-12-31">31.12.2026</time> (V9)'
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V10)'
 LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
 def brand(target):
     return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'
@@ -88,9 +88,38 @@ def lawname(value):
         value=re.sub(word+r'(?=[a-zäöü])',word+'\u00ad',value)
     return h(value)
 
+BOXES = [('Mittelbar','Mittelbar','Bezug über Begleitunterlagen oder andere Vorschriften'),
+         ('Direkt','Direkt genannt','Der Gesetzestext nennt sie ausdrücklich'),
+         ('Änderung','Würde geändert','Das Gesetzespaket würde sie ändern'),
+         ('Ausgestaltung','Ausgestaltung','Soll Einzelheiten später regeln'),
+         ('Ergänzend','Ergänzend','Kein ausdrücklicher Bezug im Entwurf')]
+
+def diagram():
+    """Klickbare Übersicht der Rechtsbezüge aus denselben Zeilen wie das Kapitel Rechtsrahmen."""
+    entries=[line.split('|') for line in rows('recht.txt') if not line.startswith('@')]
+    box={}
+    for kind,title,note in BOXES:
+        items=[]
+        for slug,k,name,_,short,_,_,label in entries:
+            if k!=kind: continue
+            brief,topic=label.split(';')
+            items.append(f'<li><a href="#recht-{slug}" data-voll="{h(name)}" data-stelle="{h(short)}"><b>{h(brief)}</b><small>{h(topic)}</small></a></li>')
+        css={'Änderung':'aenderung','Ergänzend':'ergaenzend'}.get(kind,kind.lower())
+        box[kind]=(f'<div class="bezug {css}"><h3><a href="#rechtsfilter" data-filter="{kind}">{title} <span>({len(items)})</span></a></h3>'
+                   f'<p>{note}</p><ul>{"".join(items)}</ul></div>')
+    assert len(entries)==33
+    arrow=lambda name: f'<div class="pfeil {name}" aria-hidden="true"></div>'
+    return (heading('rechtsbezuege','04','Rechtsbezüge im Überblick')+
+        '<p>Der Gesetzentwurf zu digitalen Gesundheitsanwendungen (DiGA) steht mit 33 Vorschriften, Standards und Planungsgrundlagen in Zusammenhang. Das Diagramm ordnet sie nach der Art des Bezugs. <span class="no-print">Ein Klick auf einen Eintrag führt zur Erklärung im Kapitel Rechtsrahmen. Ein Klick auf eine Überschrift zeigt dort nur diese Kategorie.</span></p>'
+        '<figure class="bezuege" aria-label="Diagramm der Rechtsbezüge">'
+        +box['Mittelbar']+arrow('von-mittelbar')+box['Direkt']+arrow('von-direkt')
+        +'<a class="mitte" href="#entwurf"><b>DiGA-Gesetz</b><small>Entwurf vom 23.\u00a0Dezember 2026</small></a>'
+        +arrow('zu-aenderung')+box['Änderung']+arrow('zu-ausgestaltung')+box['Ausgestaltung']+box['Ergänzend']
+        +'<div class="tipp" hidden></div></figure></section>')
+
 def laws():
     labels=['Alle','Änderung','Direkt','Mittelbar','Ergänzend','Ausgestaltung']
-    out=[heading('rechtsrahmen','04','Der Rechtsrahmen'),
+    out=[heading('rechtsrahmen','05','Rechtsrahmen'),
          '<p>Welche Vorschriften würde das Paket ändern, und welche sind für sein Verständnis wichtig? Die fünf Kategorien zeigen, wie eine Vorschrift oder Quelle mit dem Entwurf zusammenhängt. Die Übersicht enthält auch technische Standards, strategische Ziele und künftige Regelungen.</p>',
          '<ul class="aside-text">'
          '<li><b>Änderung:</b> Das Paket würde dieses Gesetz ändern.</li>'
@@ -98,7 +127,7 @@ def laws():
          '<li><b>Mittelbar:</b> Der Gesetzestext nennt sie nicht. Der Bezug ergibt sich aus den Begleitunterlagen oder aus anderen Vorschriften.</li>'
          '<li><b>Ergänzend:</b> Der Entwurf stellt keinen ausdrücklichen Bezug her. Die Vorschrift hilft bei der fachlichen Einordnung.</li>'
          '<li><b>Ausgestaltung:</b> Verordnungen und Satzungen, die Einzelheiten später regeln sollen.</li></ul>',
-         '<div class="filters" role="group" aria-label="Nach Art des Bezugs filtern">'+
+         '<div class="filters" id="rechtsfilter" role="group" aria-label="Nach Art des Bezugs filtern">'+
          ''.join(f'<button data-kind="{l}" aria-pressed="{str(i==0).lower()}">{l}</button>' for i,l in enumerate(labels))+
          '</div><p role="status" id="treffer" class="aside-text">33 Bezüge</p>']
     n=groups=0
@@ -108,10 +137,10 @@ def laws():
             groups+=1
             out.append(f'<div class="lawgroup" id="recht-thema-{groups}"><h3>{h(line[1:])}</h3><table aria-label="{h(line[1:])}"><thead><tr><th scope="col">Vorschrift oder Quelle</th><th scope="col">Bedeutung für DiGA</th><th scope="col">Fundstelle</th></tr></thead><tbody>')
             continue
-        slug,kind,name,text,short,keys,urls=line.split('|')
+        slug,kind,name,text,short,keys,urls,_=line.split('|')
         assert kind in labels[1:]
         n+=1
-        out.append(f'<tr class="law" data-type="{kind}" id="recht-{slug}"><th scope="row"><a href="#recht-{slug}">{lawname(name)}</a><small>{kind}</small></th>'
+        out.append(f'<tr class="law" data-type="{kind}" id="recht-{slug}"><th scope="row"><a href="#recht-{slug}">{lawname(name)}</a><small>{kind}</small><a class="perma" href="#rechtsbezuege">Zum Diagramm</a></th>'
                    f'<td>{h(text)}</td><td>{cite(keys,short,urls)}<span class="urls">{other(urls.split(","))}</span></td></tr>')
     assert n==33
     return '\n'.join(out+['</tbody></table></div></section>'])
@@ -140,7 +169,7 @@ LEGAL = {
     'haftungsausschluss': 'Haftungsausschluss',
 }
 TOC = [('entwurf','01  Der Gesetzentwurf'),('verfahren','02  Das Verfahren'),
-       ('fragen','03  Fragen & Antworten'),('rechtsrahmen','04  Der Rechtsrahmen'),
+       ('fragen','03  Fragen & Antworten'),('rechtsbezuege','04  Rechtsbezüge im Überblick'),('rechtsrahmen','05  Rechtsrahmen'),
        ('quellen','Quellen & Methodik'),('glossar','Glossar'),
        *LEGAL.items(),('fussnoten','Fußnoten')]
 STANDRECHT = {slug:'<time datetime="2026-12-30">30. Dezember 2026</time>' for slug in LEGAL}
@@ -250,7 +279,7 @@ def legal_page(slug):
 def build():
     printtoc='<nav class="only-print tocprint"><h2>Inhalt</h2>'+''.join(f'<a href="#{id}">{h(t)}<span></span></a>' for id,t in TOC)+f'<p>Die Verweise im Text führen zu den Fußnoten. <a style="display:inline;border:0" href="{PAGE}">Interaktive Fassung auf GitHub Pages</a></p></nav>'
     article=printtoc+insert(read('lesefassung.html').replace('@RIS',h(RIS)))
-    article+=insert(read('verfahren.html'))+faq()+laws()
+    article+=insert(read('verfahren.html'))+faq()+diagram()+laws()
     article+=read('infos.html').replace('@GLOSSAR',glossary()).replace('@RIS',h(RIS)).replace('@REPO',REPO)
     for slug in LEGAL:
         legal_page(slug)

@@ -99,6 +99,7 @@
     one('.perma',question).after(button);
   }
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') one('.tipp').hidden = true;
     if (e.key === 'Escape' && !pop.hidden) {setShare(false); shareButton.focus();}
     if (e.key === 'Escape' && !mobile.hidden) {setMenu(false); menu.focus();}
   });
@@ -138,6 +139,23 @@
     byID('treffer').textContent = n + (n === 1 ? ' Bezug' : ' Bezüge');
   }
   for (const b of all('[data-kind]')) b.addEventListener('click', () => filter(b.dataset.kind));
+
+  // Diagramm der Rechtsbezüge: Kategorie filtern, vollen Namen und Fundstelle einblenden
+  for (const a of all('[data-filter]')) a.addEventListener('click', () => filter(a.dataset.filter));
+  const chart = one('.bezuege'), tip = one('.tipp');
+  for (const a of all('[data-voll]',chart)) {
+    const describe = () => {
+      if (!a.matches(':hover') && !a.matches(':focus-visible')) return;
+      tip.replaceChildren(make('b',a.dataset.voll),make('span',a.dataset.stelle));
+      tip.hidden = false;
+      const box = chart.getBoundingClientRect(), r = a.getBoundingClientRect();
+      tip.style.left = Math.max(0,Math.min(r.left - box.left,box.width - tip.offsetWidth)) + 'px';
+      tip.style.top = r.bottom - box.top + 6 + 'px';
+    };
+    a.addEventListener('pointerenter', e => {if (e.pointerType === 'mouse') describe();});
+    a.addEventListener('focus', describe);
+    for (const type of ['pointerleave','blur','click']) a.addEventListener(type, () => {tip.hidden = true;});
+  }
 
   const dialog = one('dialog'), panel = byID('panel');
   // Vereinfachter Text samt Position jedes Zeichens im Original, für die Markierung der Treffer

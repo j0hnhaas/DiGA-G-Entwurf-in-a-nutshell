@@ -29,12 +29,12 @@ def originalstellen(schreiben):
 
 def audit(page):
     labels=['Begutachtungsentwurf:', 'Ende der Begutachtungsfrist:', 'Analysestand:']
-    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V9)']
+    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V10)']
     assert page.locator('.metadata b').all_text_contents()==labels
     assert page.locator('.metadata > span').all_text_contents()==[k+' '+v for k,v in zip(labels,dates)]
     assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen','Teilen']
     assert page.locator('header .brand').get_attribute('href')=='#oben'
-    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V9)'
+    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V10)'
     assert (ROOT/'bilder'/'vorschau.png').exists() and page.locator('meta[property="og:image"]').get_attribute('content')==PAGE+'bilder/vorschau.png'
     assert page.locator('header .nameplate,.intro .category,.intro .ki-hinweis').count()==0
     assert page.locator('.intro .standfirst').text_content()==BYLINE
@@ -90,6 +90,7 @@ def interaction(page):
     page.evaluate("location.hash='recht-online'")
     page.locator('#recht-online').wait_for(state='visible')
     assert page.locator('.law:visible').count()==33
+    diagramm(page)
     page.locator('.tools [data-dialog="Glossar"]').click()
     assert page.locator('dialog dt').count()>=24
     page.keyboard.press('Escape')
@@ -118,6 +119,27 @@ def interaction(page):
     page.keyboard.press('Escape')
     print('Menüs, Dialoge, Filter, Suche, Direktlinks und Quellenfenster geprüft')
 
+def diagramm(page):
+    """Jeder Eintrag des Diagramms führt zur passenden Zeile, jede Überschrift filtert."""
+    links=page.locator('.bezuege [data-voll]')
+    assert links.count()==33
+    assert page.evaluate("""() => [...document.querySelectorAll('.bezuege .bezug')].every(box => {
+        const kind=box.querySelector('[data-filter]').dataset.filter, a=[...box.querySelectorAll('[data-voll]')];
+        return a.length===document.querySelectorAll('.law[data-type="'+kind+'"]').length
+          && a.every(x=>document.querySelector(x.hash).dataset.type===kind) && box.querySelector('h3 span').textContent==='('+a.length+')';
+    })""")
+    for kind,n in [('Änderung',5),('Direkt',8),('Mittelbar',9),('Ergänzend',8),('Ausgestaltung',3)]:
+        page.locator(f'[data-filter="{kind}"]').click()
+        assert page.locator('.law:visible').count()==n and page.locator('[data-kind][aria-pressed=true]').text_content()==kind
+    page.locator('.bezuege a[href="#recht-mdr"]').hover()
+    assert 'EU-Medizinprodukteverordnung' in page.locator('.tipp').text_content() and page.locator('.tipp').is_visible()
+    page.locator('.bezuege a[href="#recht-mdr"]').click()
+    page.locator('#recht-mdr:target').wait_for(state='visible')
+    assert page.locator('.law:visible').count()==33 and not page.locator('.tipp').is_visible()
+    page.locator('#recht-mdr a[href="#rechtsbezuege"]').click()
+    page.locator('#rechtsbezuege:target').wait_for()
+    print('Diagramm mit 33 Einträgen und fünf Kategorien geprüft')
+
 def navigation(browser):
     """Unterpunkte, Teilen, Fußnoten und Fristanzeige."""
     page=local_page(browser); page.set_default_timeout(4000)
@@ -125,7 +147,7 @@ def navigation(browser):
     assert page.locator('.notes details:not([open])').count()==1
     current=lambda: page.locator('aside [aria-current]').all_text_contents()
     for hash,expected in [('fragen-thema-3',['03Fragen & Antworten','Gesundheitsberufe und Psychologie']),
-                          ('schritt-ages',['02Das Verfahren','AGES']),('recht-thema-2',['04Der Rechtsrahmen','Medizinprodukte und technische Standards'])]:
+                          ('schritt-ages',['02Das Verfahren','AGES']),('recht-thema-2',['05Rechtsrahmen','Medizinprodukte und technische Standards'])]:
         page.evaluate("h=>location.hash=h",hash)
         page.wait_for_function("t=>[...document.querySelectorAll('aside [aria-current]')].at(-1)?.textContent===t",arg=expected[-1])
         assert current()==expected,current()
@@ -163,7 +185,7 @@ def navigation(browser):
     page.wait_for_function("[...document.querySelectorAll('#mobile .sub [aria-current]')].at(-1)?.textContent==='Gesundheitsberufe und Psychologie'")
     page.goto(PAGE+'#recht-thema-2')
     page.locator('.where').click()
-    assert page.locator('.where > span').first.text_content()=='04 Der Rechtsrahmen'
+    assert page.locator('.where > span').first.text_content()=='05 Rechtsrahmen'
     page.locator('#mobile a[href="#recht-thema-3"]').click()
     page.locator('#mobile').wait_for(state='hidden')
     page.close()
