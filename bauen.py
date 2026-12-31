@@ -32,7 +32,7 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
-STAND='<time datetime="2026-12-31">31.12.2026</time> (V8)'
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V9)'
 LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
 def brand(target):
     return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'
@@ -249,7 +249,7 @@ def legal_page(slug):
 
 def build():
     printtoc='<nav class="only-print tocprint"><h2>Inhalt</h2>'+''.join(f'<a href="#{id}">{h(t)}<span></span></a>' for id,t in TOC)+f'<p>Die Verweise im Text führen zu den Fußnoten. <a style="display:inline;border:0" href="{PAGE}">Interaktive Fassung auf GitHub Pages</a></p></nav>'
-    article=insert(read('lesefassung.html').replace('@RIS',h(RIS))).replace('</section>',printtoc+'</section>',1)
+    article=printtoc+insert(read('lesefassung.html').replace('@RIS',h(RIS)))
     article+=insert(read('verfahren.html'))+faq()+laws()
     article+=read('infos.html').replace('@GLOSSAR',glossary()).replace('@RIS',h(RIS)).replace('@REPO',REPO)
     for slug in LEGAL:
