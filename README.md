@@ -9,6 +9,7 @@ Unabhängige redaktionelle Darstellung des österreichischen Begutachtungsentwur
 - [Zusammenfassung und Erläuterung](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#entwurf) der 14 Paragraphen, der Begleitdokumente und der fünf Gesetzesänderungen
 - [Vom Antrag zur Anwendung](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#verfahren) mit aufklappbaren Verfahrensschritten
 - [30 Fragen und Antworten](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#fragen) in sechs Themenbereichen
+- [Diagramm der Rechtsbezüge](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#rechtsbezuege) mit Sprungverweisen in den Rechtsrahmen
 - [33 Rechtsbezüge](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/#rechtsrahmen) mit Filter nach der Art des Bezugs
 
 Alle redaktionellen Inhalte dieser Fassung sind öffentlich. Im Repository liegen keine vertraulichen Inhalte oder Zugangsdaten.
