@@ -19,7 +19,7 @@
   const chapters = all('.chapter');
   for (const chapter of chapters) {
     const parts = all('.part,.group,.lawgroup,.disclose details[id]:not(.qa),.route details',chapter);
-    if (!parts.length) continue;
+    if (parts.length < 2) continue;
     const list = make('div');
     list.className = 'sub';
     list.id = chapter.id + '-unterpunkte';
