@@ -32,7 +32,7 @@ def link(url, label, cls=''):
 def other(keys):
     return ''.join(link(LINKS[k][1],LINKS[k][0]) for k in keys if k!='-')
 
-STAND='<time datetime="2026-12-31">31.12.2026</time> (V10)'
+STAND='<time datetime="2026-12-31">31.12.2026</time> (V11)'
 LOGO=read('logo.svg').replace('<svg ','<svg aria-hidden="true" ')
 def brand(target):
     return (f'<a class="brand" href="{target}" aria-label="Der DiGA-Gesetzentwurf in a nutshell, zum Anfang">{LOGO}'
@@ -199,7 +199,16 @@ def footer(current=None):
 <a href="#oben">Zum Seitenanfang</a></nav></div>
 <p>Redaktionelle Lesefassung · Begutachtungsentwurf vom 23. Dezember 2026 · <a href="{REPO}">Dokumentation auf GitHub</a></p></footer>'''
 
+AUTHOR_URL = 'https://www.mindster.at/'
+def author_links(body):
+    """Jede Nennung des Herausgebers im sichtbaren Text verlinken. Das Pfeilsymbol [↗] ergänzt das Stylesheet."""
+    link=(f'<a class="autor" href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer" '
+          r'title="mindster.at, öffnet in einem neuen Tab">\g<0></a>')
+    return ''.join(part if part.startswith('<') else re.sub(r'(?:Mag\. )?John (?:G\. )?Haas',link,part)
+                   for part in re.split(r'(<[^>]*>)',body))
+
 def write_page(body, description, slug=None):
+    body=author_links(body)
     title=(LEGAL[slug]+' · ' if slug else '')+TITLE
     file=slug+'.html' if slug else 'index.html'
     url=PAGE+file if slug else PAGE

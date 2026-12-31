@@ -29,12 +29,12 @@ def originalstellen(schreiben):
 
 def audit(page):
     labels=['Begutachtungsentwurf:', 'Ende der Begutachtungsfrist:', 'Analysestand:']
-    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V10)']
+    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V11)']
     assert page.locator('.metadata b').all_text_contents()==labels
     assert page.locator('.metadata > span').all_text_contents()==[k+' '+v for k,v in zip(labels,dates)]
     assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen','Teilen']
     assert page.locator('header .brand').get_attribute('href')=='#oben'
-    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V10)'
+    assert re.sub(r'\s+',' ',page.locator('.facts .state').inner_text())=='Analysestand 31.12.2026 (V11)'
     assert (ROOT/'bilder'/'vorschau.png').exists() and page.locator('meta[property="og:image"]').get_attribute('content')==PAGE+'bilder/vorschau.png'
     assert page.locator('header .nameplate,.intro .category,.intro .ki-hinweis').count()==0
     assert page.locator('.intro .standfirst').text_content()==BYLINE
@@ -66,7 +66,7 @@ def audit(page):
         assert len(pages)==len(TOC)
         chapters={title:page for level,title,page in doc.get_toc() if level==2}
         assert all(chapters.get(title)==num for (key,title),num in zip(TOC,pages) if key in LEGAL)
-        first=norm(doc[0].get_text())
+        first=norm(re.sub(r'\s*\[\u2197\ufe0e?\]','',doc[0].get_text()))
         assert BYLINE in first and all(k in first for k in labels+dates)
         assert '365 Tagen' in ' '.join(norm(p.get_text()) for p in doc)
         assert not any('file:' in u or 'localhost' in u for u in uri)
@@ -191,6 +191,25 @@ def navigation(browser):
     page.close()
     print('Unterpunkte, Teilen, Fußnoten, Fristanzeige und Kapitelleiste geprüft')
 
+def autor(page):
+    """Jede sichtbare Namensnennung führt in einem neuen Tab zu mindster.at."""
+    n=0
+    for file in ['',*(slug+'.html' for slug in LEGAL)]:
+        page.goto(PAGE+file)
+        offen,links=page.evaluate("""() => {
+          const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), offen=[];
+          while (walk.nextNode()) {const t=walk.currentNode;
+            if (/Haas/.test(t.data) && !t.parentElement.closest('a.autor,script,style')) offen.push(t.data);}
+          return [offen,[...document.querySelectorAll('a.autor')].map(a=>[a.href,a.target,getComputedStyle(a,'::after').content])];
+        }""")
+        assert not offen,offen
+        assert links and all(u=='https://www.mindster.at/' and t=='_blank' and '[\u2197' in c for u,t,c in links),links
+        n+=len(links)
+    with fitz.open(PDF) as doc:
+        assert all(any(l.get('uri')=='https://www.mindster.at/' for l in p.get_links()) for p in doc)
+    page.goto(PAGE)
+    print(n,'Namensnennungen auf',len(LEGAL)+1,'Seiten und jede PDF-Seite verlinkt')
+
 def layout(page):
     page.evaluate("document.querySelectorAll('details').forEach(el => el.open=true)")
     page.evaluate('document.activeElement.blur();scrollTo(0,0)')
@@ -250,6 +269,7 @@ def main():
         audit(page)
         interaction(page)
         navigation(browser)
+        autor(page)
         layout(page)
         rechtstexte(page)
         assert not errors,errors
