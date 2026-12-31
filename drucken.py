@@ -62,7 +62,7 @@ def drucken():
                 title=item[1]
                 if title and title[:len(title)//2] == title[len(title)//2:]:
                     item[1]=title[:len(title)//2]
-                for num,title in zip(['01','02','03','04'],['Der Gesetzesentwurf','Das Verfahren','Fragen & Antworten','Der Rechtsrahmen']):
+                for num,title in zip(['01','02','03','04'],['Der Gesetzentwurf','Das Verfahren','Fragen & Antworten','Der Rechtsrahmen']):
                     if item[1].startswith(num) and title in item[1]:
                         item[1]=num+'   '+title
             if toc:

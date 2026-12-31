@@ -29,7 +29,7 @@ def originalstellen(schreiben):
 
 def audit(page):
     labels=['Begutachtungsentwurf:', 'Ende der Begutachtungsfrist:', 'Analysestand:']
-    dates=['23.12.2026', '18.01.2027', '30.12.2026 (V1)']
+    dates=['23.12.2026', '18.01.2027', '31.12.2026 (V2)']
     assert page.locator('.metadata b').all_text_contents()==labels
     assert page.locator('.metadata > span').all_text_contents()==[k+' '+v for k,v in zip(labels,dates)]
     assert page.locator('header .tools button').all_text_contents()==['Suche','Glossar','Quellen & Methodik']

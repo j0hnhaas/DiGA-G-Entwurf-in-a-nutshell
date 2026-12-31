@@ -83,3 +83,6 @@ gtel|E4|Zu § 5 Z 4|sonderdatenschutzrechtliche Bestimmungen für alle Formen de
 strategie|E1|Allgemeiner Teil, Maßnahme 1.7|Schaffung eines einheitlichen Prozesses für die Bewertung Digitaler Gesundheitsanwendungen
 avg|E5|Zu § 6|Für das Bewertungsverfahren gelten grundsätzlich die Bestimmungen des Allgemeinen Verwaltungsverfahrensgesetzes 1991 (AVG)
 fall|E9|Zu Art. 3–6 jeweils Z 2, Leistungsvoraussetzungen|die Voraussetzungen für eine Leistung aus dem jeweiligen Versicherungsfall grundsätzlich erfüllt sind
+sofort|G5–7|Art. 3, 4 und 6 jeweils Z 4 sowie Art. 5 Z 3, jeweils Abs. 1|treten mit dem der Kundmachung folgenden Tag in Kraft
+fehl6|G4|§ 8 Abs. 1 Z 2 DiGA-G, Verweis auf § 6|die Zustellung des Bescheides gemäß § 6 Abs. 4
+fehl7|G4|§ 9 Z 5 DiGA-G, Verweis auf § 7|für den Bericht gemäß § 7 Abs. 1 Z 2

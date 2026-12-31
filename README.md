@@ -2,7 +2,7 @@
 
 [Lesefassung öffnen](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/) · [Druckfassung als PDF](https://j0hnhaas.github.io/DiGA-G-Entwurf-in-a-nutshell/DiGA-G-Lesefassung.pdf) · [Dossier im RIS](https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_745C5BBD_3467_479A_B9EB_6A4957312A52)
 
-Unabhängige redaktionelle Darstellung des österreichischen Begutachtungsentwurfs vom 23. Dezember 2026. GZ 2026-1.067.424. Stand der Lesefassung ist der 30. Dezember 2026. Die Texte beschreiben einen Gesetzesvorschlag. Sie geben keine individuelle Rechtsberatung.
+Unabhängige redaktionelle Darstellung des österreichischen Begutachtungsentwurfs vom 23. Dezember 2026. GZ 2026-1.067.424. Stand der Lesefassung ist der 31. Dezember 2026. Die Texte beschreiben einen Gesetzesvorschlag. Sie geben keine individuelle Rechtsberatung.
 
 ## Inhalt
 
