@@ -163,13 +163,13 @@ dialog{max-width:calc(100vw - 32px);width:620px}
  blockquote{font-size:9.7pt;line-height:1.35;margin:2mm 0;padding-left:3mm}
  #verfahren .route{margin:3mm 0 0}
  #verfahren .route details{border:1px solid #8a9ba8}
- #verfahren .route>details{max-width:86%}
+ #verfahren .route>details{max-width:100%}
  #verfahren .route summary,#verfahren .route summary b{font-size:10pt;padding:0;margin:0;line-height:1.22}
- #verfahren .route summary{padding:2.2mm 3mm .9mm}
- #verfahren .route details>div{padding:0 3mm 2mm}
- #verfahren .route details p,#verfahren .route .branch-label,#verfahren .route figcaption,#verfahren .aside-text{font-size:9.6pt;line-height:1.34}
+ #verfahren .route summary{padding:1.5mm 3mm .5mm}
+ #verfahren .route details>div{padding:0 3mm 1.4mm}
+ #verfahren .route details p,#verfahren .route .branch-label,#verfahren .route figcaption,#verfahren .aside-text{font-size:9pt;line-height:1.28}
  #verfahren .route .branch-label:before,#verfahren .route .branch-label:after{height:2mm;margin:1px auto}
- #verfahren .route figcaption,#verfahren .aside-text{margin-top:3mm}
+ #verfahren .route figcaption,#verfahren .aside-text{margin-top:2mm}
  .fork{padding:9px 0;gap:12px}.fork.last{padding-bottom:0}
  .fork::before,.fork:not(.last)::after{height:9px}
  table{display:table;break-inside:auto;margin:2mm 0}
@@ -228,10 +228,11 @@ a.inline:focus-visible,.citation:target{background:var(--accent)}
 .kern{display:grid;grid-template-columns:176px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
 .chapter .kern h3{font-size:var(--b);font-weight:600;letter-spacing:0;line-height:1.6;color:var(--blue);margin:0}
 .kern strong{display:block;color:var(--ink);line-height:1.45;margin:.1em 0 4px}
+.kern .absatz{display:block;margin-top:.6em}
 .kern+.aside-text{border-top:1px solid var(--rule);padding-top:16px}
 .stell h3{margin:0 0 6px!important}
 .stell ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
 .chapter .stell li{font-size:var(--s);line-height:1.55;margin:0}
 .stell li b{display:block;font-size:var(--b)}
 @media screen and (max-width:600px){.kern,.stell ul{grid-template-columns:minmax(0,1fr)}.hinweis,.stell{padding:18px 20px}}
-@media print{.kern{grid-template-columns:33mm minmax(0,1fr);padding:1mm 0;gap:4mm}.chapter .kern h3,.chapter .kern p{font-size:9pt;line-height:1.32;margin:0}.kern strong{margin:0}.kern+.aside-text{padding-top:2mm}}
+@media print{.kern{grid-template-columns:33mm minmax(0,1fr);padding:2mm 0;gap:4mm}.chapter .kern h3,.chapter .kern p{font-size:9.7pt;line-height:1.4;margin:0}.kern strong{margin:0}.kern+.aside-text{padding-top:2mm}}
