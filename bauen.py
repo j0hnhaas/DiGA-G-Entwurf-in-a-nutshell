@@ -122,7 +122,7 @@ LEGAL = {
     'datenschutz': 'Datenschutz',
     'haftungsausschluss': 'Haftungsausschluss',
 }
-TOC = [('entwurf','01  Der Gesetzesentwurf'),('verfahren','02  Das Verfahren'),
+TOC = [('entwurf','01  Der Gesetzentwurf'),('verfahren','02  Das Verfahren'),
        ('fragen','03  Fragen & Antworten'),('rechtsrahmen','04  Der Rechtsrahmen'),
        ('quellen','Quellen & Methodik'),('glossar','Glossar'),
        *LEGAL.items(),('fussnoten','Fußnoten')]

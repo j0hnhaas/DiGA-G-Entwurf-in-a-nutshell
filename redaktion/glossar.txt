@@ -19,6 +19,6 @@ MDR|Medical Device Regulation. EU-Verordnung 2017/745 über Medizinprodukte.
 Rechtskraft|Hier die Verbindlichkeit eines Bescheids nach Abschluss oder ungenutztem Ablauf des ordentlichen Rechtsmittelwegs.
 RIS|Rechtsinformationssystem des Bundes. Dort sind das Begutachtungsdossier und die österreichischen Rechtsvorschriften abrufbar.
 Satzung|Regelwerk eines Versicherungsträgers, das Leistungen innerhalb der gesetzlichen Vorgaben näher ausgestaltet.
-Verordnung|Allgemeine Rechtsvorschrift einer Verwaltungsbehörde auf gesetzlicher Grundlage.
+Verordnung|In Österreich eine allgemeine Rechtsvorschrift einer Verwaltungsbehörde auf gesetzlicher Grundlage. EU-Verordnungen wie MDR, DSGVO und KI-Verordnung sind dagegen Rechtsakte der Europäischen Union und gelten unmittelbar in allen Mitgliedstaaten.
 WFA|Wirkungsorientierte Folgenabschätzung. Sie beschreibt geplante Maßnahmen, Zielwerte und erwartete Kosten.
 Z, Abs. und Art.|Ziffer, Absatz und Artikel. Sie bezeichnen Gliederungsebenen in Rechtsvorschriften.
