@@ -60,7 +60,7 @@ nichtoffen|E5|Zu § 6 Abs. 3|eine Veröffentlichung dieser Bescheide nicht vorge
 portal|E5|Zu § 7 Abs. 5|Die Veröffentlichung soll auf gesundheit.gv.at erfolgen.
 kontrolle|E6|Zu § 8 Abs. 2|Die Löschung der Digitalen Gesundheitsanwendung aus dem DiGA-Register erfolgt erst nach Rechtskraft des Bescheids
 details|E7–8|Zu § 9 Z 2–4|nähere Bestimmungen über den Ablauf des Bewertungsverfahrens festzulegen
-umfeld|E9|Zu Art. 3–6, Verweisberichtigungen|als medizinische Maßnahme der Rehabilitation oder im Fall der Mutterschaft
+umfeld|E9|Zu Art. 3–6, Verweisberichtigungen|im Rahmen der Unfallheilbehandlung, als medizinische Maßnahme der Rehabilitation oder im Fall der Mutterschaft
 zuschuss|E9|Zu Art. 3–6 jeweils Z 2, Leistungsform|Gewährung als Sachleistung oder die Leistung eines (teilweisen oder gänzlichen) Kostenzuschusses
 arzt|E9|Zu Art. 3–6 jeweils Z 2, Satzungsbeispiel (Wortlaut der Vorlage)|Festgelegt werden kann weiters, dass die Übernahme der Kosten nur dann erfolgt, wenn die Digitale Gesundheitsanwendung von einer Fachärztin oder einem Fachärztin des jeweiligen Fachgebietes verschrieben wurde.
 vorher|E9|Zu den Schlussbestimmungen in Art. 3–6|bereits nach der geltenden Rechtslage vereinzelt als Heilbehelf
@@ -69,9 +69,15 @@ tas|T3|Art. 3, vorgeschlagener § 137a ASVG|Digitale Gesundheitsanwendungen
 tgs|T6|Art. 4, vorgeschlagener § 93a GSVG|Digitale Gesundheitsanwendungen
 tbs|T8|Art. 5, vorgeschlagener § 87a BSVG|Digitale Gesundheitsanwendungen
 tbk|T9|Art. 6, vorgeschlagener § 65c B-KUVG|Digitale Gesundheitsanwendungen
+vielzahl|E1|Allgemeiner Teil, Ziel des Gesetzes|die Orientierung von Patientinnen und Patienten sowie Gesundheitsdiensteanbietern im Hinblick auf die Vielzahl verfügbarer digitaler Anwendungen verbessert werden
+unum|W2|Problemanalyse, Problemdefinition|mittlerweile unumgänglich um qualitätsgesicherte Gesundheitsanwendungen strukturiert in die Regelversorgung zu bringen
+offen|W3|Problemanalyse, Indikationen|Grundsätzlich steht der Bewertungsprozess jedoch für alle Indikationen
+verschreibung|W3|Problemanalyse, Verschreibung|über die Verschreibung durch Ärztinnen und Ärzte bei den Patientinnen und Patienten zur Anwendung kommen
+fern|E3|Zu § 2 Abs. 2 Z 2, Fortsetzung von S. 2|durch die telemedizinische Leistung oder die Behandlung selbst und nicht durch eine eigenständige digitale Hauptfunktion der Anwendung erzielt
+pfad|G5|Art. 3 Z 2, § 137a Abs. 2 ASVG|Integrierbarkeit in Versorgungs- bzw. Patientenpfade
 problem|W2|Problemanalyse, Problemdefinition|die oft ohne klinische Validierung medizinische Informationen oder Leistungen versprechen
 psyche|W3|Problemanalyse, Beispiel psychische Erkrankungen|dass die potentielle Zielgruppe am Beginn psychisch erkrankte Personen sein werden
-potenzial|W10|Konsumentenschutzpolitische Auswirkungen, betroffene Gruppe|In den ersten Jahren wird damit jedoch nicht gerechnet.
+potenzial|W10|Konsumentenschutzpolitische Auswirkungen, betroffene Gruppe|Zahl auf 100.000 betroffene Konsumentinnen pro Jahr ansteigen. In den ersten Jahren wird damit jedoch nicht gerechnet.
 ziele|W1|Vorblatt, Ziele 1–3 und Maßnahmen 1–8|Stärkung der Patient:innensicherheit
 plan|W2|Stammdaten, Inkrafttreten und Wirksamwerden|2027
 wfa|W4|Ziel 1, Beschreibung|Die Frage, ob das Produkt auch erstattet wird, erfolgt in einem separaten Prüfprozess durch die jeweiligen SV-Träger.
